@@ -308,3 +308,81 @@ ylabel('Napięcie [V]');
 title('Zadanie 27b: Przetwornik równoległy idealny dla u(t) = 5 + 10sin(\omegat) [V]');
 legend('Location', 'northeast');
 hold off;
+%%
+%% Przetwornik równoległy wartości szczytowej: przypadek U_m > |U_0|
+% Źródła w instrukcji LP-6 (v. 2.0):
+% - Rozdz. 4.3, str. 6 (U_P = 0.6..0.7 V dla diody krzemowej)
+% - Rozdz. 4.5, str. 14-16 (Rys. 6.12, 6.13, 6.14, 6.15)
+% - Zad. 3.4, str. 28-29 (parametry: f = 1 kHz, U_pp = 5 V -> U_m = 2.5 V, U_0 = 1 V)
+
+clear; clc;
+
+% --- Parametry sygnału i diody (możesz dowolnie zmieniać przy zachowaniu U_m > |U_0|) ---
+U_m = 2.5;      % amplituda składowej przemiennej [V]
+U_0 = 1.0;      % składowa stała [V] (|U_0| < U_m)
+f   = 1e3;      % częstotliwość sygnału [Hz]
+U_P = 0.6;      % napięcie progowe diody krzemowej [V]
+
+t    = linspace(0, 3e-3, 2000); % 3 okresy dla f = 1 kHz [s]
+t_ms = t * 1e3;                 % oś czasu [ms]
+
+% --- Sygnał wejściowy ---
+u_we = U_0 + U_m * sin(2 * pi * f * t);
+
+% --- Sygnały wyjściowe: przetwornik równoległy idealny (rozwarcie, U_P = 0 V) ---
+u_wy_id_anoda  =  U_m + U_m * sin(2 * pi * f * t); % anoda przy masie (Rys. 6.12, 6.13)
+u_wy_id_katoda = -U_m + U_m * sin(2 * pi * f * t); % katoda przy masie (Rys. 6.15)
+
+% --- Sygnały wyjściowe: dioda rzeczywista (rozwarcie, U_P > 0 V) ---
+u_wy_rz_anoda  =  (U_m - U_P) + U_m * sin(2 * pi * f * t); % anoda przy masie (Rys. 6.14)
+u_wy_rz_katoda = -(U_m - U_P) + U_m * sin(2 * pi * f * t); % katoda przy masie
+
+% --- Rysowanie wykresów ---
+figure('Name', 'Przetwornik równoległy (U_m > |U_0|)', 'NumberTitle', 'off', 'Color', 'w');
+
+% Wykres 1: Przypadek idealny (U_P = 0 V)
+subplot(2, 1, 1);
+hold on; grid on; box on;
+yline(0, 'k-', 'LineWidth', 0.9, 'HandleVisibility', 'off');
+
+plot(t_ms, u_we,           'Color', [0 0.5 0], 'LineWidth', 1.7, ...
+    'DisplayName', sprintf('u_{we}(t) = %g + %gsin(\\omegat) (U_m > |U_0|)', U_0, U_m));
+plot(t_ms, u_wy_id_anoda,  'r-',               'LineWidth', 2.1, ...
+    'DisplayName', sprintf('u_{wy}(t) idealny – anoda przy masie (Rys. 6.12), U_{sr} = +%g V', U_m));
+plot(t_ms, u_wy_id_katoda, 'b--',              'LineWidth', 2.1, ...
+    'DisplayName', sprintf('u_{wy}(t) idealny – katoda przy masie (Rys. 6.15), U_{sr} = -%g V', U_m));
+
+yline( U_m, 'r:', 'LineWidth', 1.1, 'HandleVisibility', 'off');
+yline(-U_m, 'b:', 'LineWidth', 1.1, 'HandleVisibility', 'off');
+
+xlim([0, 3]);
+ylim([-6.2, 7.2]);
+xlabel('Czas t [ms]');
+ylabel('Napięcie u [V]');
+title(sprintf('Przetwornik równoległy idealny (U_P = 0 V, rozwarcie) dla U_m = %g V > U_0 = %g V', U_m, U_0));
+legend('Location', 'northeast');
+hold off;
+
+% Wykres 2: Przypadek rzeczywisty (U_P = 0.6 V)
+subplot(2, 1, 2);
+hold on; grid on; box on;
+yline(0, 'k-', 'LineWidth', 0.9, 'HandleVisibility', 'off');
+
+plot(t_ms, u_we,           'Color', [0 0.5 0], 'LineWidth', 1.7, ...
+    'DisplayName', sprintf('u_{we}(t) = %g + %gsin(\\omegat)', U_0, U_m));
+plot(t_ms, u_wy_rz_anoda,  'r-',               'LineWidth', 2.1, ...
+    'DisplayName', sprintf('u_{wy}(t) rzeczywisty – anoda przy masie (Rys. 6.14), min = -%g V', U_P));
+plot(t_ms, u_wy_rz_katoda, 'b--',              'LineWidth', 2.1, ...
+    'DisplayName', sprintf('u_{wy}(t) rzeczywisty – katoda przy masie, max = +%g V', U_P));
+
+yline(-U_P, 'r:', 'LineWidth', 1.1, ...
+    'DisplayName', sprintf('Przekroczenie osi 0 V o \\pm U_P = \\pm %g V', U_P));
+yline( U_P, 'b:', 'LineWidth', 1.1, 'HandleVisibility', 'off');
+
+xlim([0, 3]);
+ylim([-5.8, 6.8]);
+xlabel('Czas t [ms]');
+ylabel('Napięcie u [V]');
+title(sprintf('Przetwornik równoległy z diodą rzeczywistą (U_P = %g V, rozwarcie) dla U_m = %g V > U_0 = %g V', U_P, U_m, U_0));
+legend('Location', 'northeast');
+hold off;
