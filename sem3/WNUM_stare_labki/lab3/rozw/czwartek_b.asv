@@ -1,14 +1,16 @@
 %% ZAD1
-Is=1e-12;n_male=2;vt=0.0259;a=0.3;b=0.7;
-y=@(u) Is*(exp(U/(n_male*vt))-1);
+clear all;
+Is=1e-9;n_male=2;vt=0.0259;a=0.3;b=0.7;
+y=@(u) Is*(exp(u/(n_male*vt))-1);
 xx=linspace(a,b,1001);
+yy=y(xx);
 N_tab1=4:20;
 
 for i=1:numel(N_tab1)
 N=N_tab1(i);
 j=1:N;
 x_r=linspace(a,b,N);
-x_cz=0.5*((b-a).*cos((2.*j-1)*pi/2*N)+a+b);
+x_cz=0.5*((b-a).*cos((2.*j-1)*pi/(2*N))+a+b);
 
 [wsp_r,~,mu_r]=polyfit(x_r,y(x_r),N-1);
 [wsp_cz,~,mu_cz]=polyfit(x_cz,y(x_cz),N-1);
@@ -22,17 +24,66 @@ figure;
 subplot(2,1,1)
 plot(xx,yy,'k--')
 hold on;
-plot(xx,yy_r,'-o')
-plot(xx,yy_cz,'-s')
-legend('oryginal','rownod','czebyszew')
+plot(xx,yy_r,'r')
+plot(xx,yy_cz,'b')
+plot(x_r,y(x_r),'bo')
+plot(x_cz,y(x_cz),'ro')
+legend('oryginal','rownod','czebyszew','wezly r','wezly cz')
 subplot(2,1,2)
 semilogy(xx,yy,'k--')
 hold on;
-semilogy(xx,yy_r,'-o')
-semilogy(xx,yy_cz,'-s')
-legend('oryginal','rownod','czebyszew')
+semilogy(xx,yy_r,'r')
+semilogy(xx,yy_cz,'b')
+semilogy(x_r,y(x_r),'bo')
+semilogy(x_cz,y(x_cz),'ro')
+legend('oryginal','rownod','czebyszew','wezly r','wezly cz')
 end
 end
 figure;
 semilogy(N_tab1,blad_r,'r',N_tab1,blad_cz,'b')
 legend('rownod','czebyszew');
+%% ZAD 2
+clear all;
+Is=1e-9;n_male=2;vt=0.0259;a=0.3;b=0.7;
+y=@(u) Is*(exp(u/(n_male*vt))-1);
+xx=linspace(a,b,1001);
+yy=y(xx);
+N_tab2=4:20;
+
+for i=1:numel(N_tab2)
+N=N_tab2(i);
+x_n=linspace(a,b,N);
+[wsp,~,mu]=polyfit(x_n,log(y(x_n)),N-1);
+yy_log=polyval(wsp,xx,[],mu);
+yy_exp=exp(yy_log);
+
+yy_s=spline(x_n,y(x_n),xx);
+yy_p=pchip(x_n,y(x_n),xx);
+
+blad_exp(i)=max(abs(yy-yy_exp)./yy);
+blad_s(i)=max(abs(yy-yy_s)./yy);
+blad_p(i)=max(abs(yy-yy_p)./yy);
+end
+
+idx_e=find(blad_exp<1e-3,1);
+idx_s=find(blad_s<1e-3,1);
+idx_p=find(blad_p<1e-3,1);
+
+if isempty(idx_e)
+fprintf("nie ma takiego N dla exp\n")
+else
+    fprintf("Dla exp to N to %d\n",N_tab2(idx_e))
+end
+if isempty(idx_s)
+fprintf("nie ma takiego N dla spline\n")
+else
+    fprintf("Dla spline to N to %d\n",N_tab2(idx_s))
+end
+if isempty(idx_p)
+fprintf("nie ma takiego N dla pchip\n")
+else
+    fprintf("Dla pchip to N to %d\n",N_tab2(idx_p))
+end
+
+figure;
+semilogy(N_tab2,)

@@ -1,4 +1,5 @@
 %% ZAD1
+clear all;
 Is=1e-9;n_male=2;vt=0.0259;a=0.3;b=0.7;
 y=@(u) Is*(exp(u/(n_male*vt))-1);
 xx=linspace(a,b,1001);
@@ -42,7 +43,53 @@ figure;
 semilogy(N_tab1,blad_r,'r',N_tab1,blad_cz,'b')
 legend('rownod','czebyszew');
 %% ZAD 2
-Is=1e-9;n_male=2;vt=0.0259;a=0.3;b=0.7;
-y=@(u) Is*(exp(u/(n_male*vt))-1);
-xx=linspace(a,b,1001);
-yy=y(xx);
+
+N_tab2=4:20;
+
+for i=1:numel(N_tab2)
+N=N_tab2(i);
+x_n=linspace(a,b,N);
+[wsp,~,mu]=polyfit(x_n,log(y(x_n)),N-1);
+yy_log=polyval(wsp,xx,[],mu);
+yy_exp=exp(yy_log);
+
+yy_s=spline(x_n,y(x_n),xx);
+yy_p=pchip(x_n,y(x_n),xx);
+
+blad_exp(i)=max(abs(yy-yy_exp)./yy);
+blad_s(i)=max(abs(yy-yy_s)./yy);
+blad_p(i)=max(abs(yy-yy_p)./yy);
+end
+
+idx_e=find(blad_exp<1e-3,1);
+idx_s=find(blad_s<1e-3,1);
+idx_p=find(blad_p<1e-3,1);
+idx_r=find(blad_r<1e-3,1);
+
+
+if isempty(idx_e)
+fprintf("nie ma takiego N dla exp\n")
+else
+    fprintf("Dla exp to N to %d\n",N_tab2(idx_e))
+end
+if isempty(idx_s)
+fprintf("nie ma takiego N dla spline\n")
+else
+    fprintf("Dla spline to N to %d\n",N_tab2(idx_s))
+end
+if isempty(idx_p)
+fprintf("nie ma takiego N dla pchip\n")
+else
+    fprintf("Dla pchip to N to %d\n",N_tab2(idx_p))
+end
+if isempty(idx_r)
+fprintf("nie ma takiego N dla zad1\n")
+else
+    fprintf("Dla zad1 to N to %d\n",N_tab2(idx_r))
+end
+
+figure;
+semilogy(N_tab2,blad_s,'b',N_tab2,blad_p,'r',N_tab2,blad_exp,'g',N_tab2,blad_r,'b')
+legend('spline','pchip','exp','wielomian z zad1')
+
+%% ZAD3
