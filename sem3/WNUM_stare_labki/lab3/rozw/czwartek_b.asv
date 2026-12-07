@@ -6,7 +6,8 @@ xx=linspace(a,b,1001);
 yy=y(xx);
 N_tab1=4:20;
 
-for i=1:numel(N_tab1)
+for i=1:numel(N_x ...
+        tab1)
 N=N_tab1(i);
 j=1:N;
 x_r=linspace(a,b,N);
@@ -43,11 +44,7 @@ figure;
 semilogy(N_tab1,blad_r,'r',N_tab1,blad_cz,'b')
 legend('rownod','czebyszew');
 %% ZAD 2
-clear all;
-Is=1e-9;n_male=2;vt=0.0259;a=0.3;b=0.7;
-y=@(u) Is*(exp(u/(n_male*vt))-1);
-xx=linspace(a,b,1001);
-yy=y(xx);
+
 N_tab2=4:20;
 
 for i=1:numel(N_tab2)
@@ -68,6 +65,8 @@ end
 idx_e=find(blad_exp<1e-3,1);
 idx_s=find(blad_s<1e-3,1);
 idx_p=find(blad_p<1e-3,1);
+idx_r=find(blad_r<1e-3,1);
+
 
 if isempty(idx_e)
 fprintf("nie ma takiego N dla exp\n")
@@ -84,6 +83,50 @@ fprintf("nie ma takiego N dla pchip\n")
 else
     fprintf("Dla pchip to N to %d\n",N_tab2(idx_p))
 end
+if isempty(idx_r)
+fprintf("nie ma takiego N dla zad1\n")
+else
+    fprintf("Dla zad1 to N to %d\n",N_tab2(idx_r))
+end
 
 figure;
-semilogy(N_tab2,)
+semilogy(N_tab2,blad_s,'b',N_tab2,blad_p,'r',N_tab2,blad_exp,'g',N_tab2,blad_r,'b')
+legend('spline','pchip','exp','wielomian z zad1')
+
+%% ZAD3
+M=25;
+k=1:M;
+xm=linspace(a,b,M);
+ym=y(xm).*(1+0.03*sin(41*k.^2));
+N_tab3=1:8;
+
+for i=1:numel(N_tab3)
+N=N_tab3(i);
+[wsp,~,mu]=polyfit(xm,ym,N);
+yy_k=polyval(wsp,xx,[],mu);
+blad(i)=max(abs(yy-yy_k)./yy);
+
+end
+%ln(Is)=p(2)*u+p(1)
+[wsp_3,~,mu_3]=polyfit(xm,log(ym),1);
+n_est=1/(wsp_3(1)*vt);
+Is_est=exp(wsp_3(2));
+blad_est_n=abs(n_male-n_est)/n_male;
+blad_est_Is=abs(Is-Is_est)/Is;
+yy_log_3=Is_est*exp(xx/(n_est*vt));
+blad_log_3=max(abs(yy-yy_log_3)./yy);
+
+[~,idx__best]=min(blad);
+
+fprintf("dla najlepszego z a) czyli N=%d blad wyniosł %.6f\n",N_tab3(idx__best),blad(idx__best));
+fprintf("dla modelu z b) blad wyniosł %.6f\n",blad_log_3);
+
+[wsp_best,~,mu]=polyfit(xm,ym,N_tab3(idx__best));
+yy_k_best=polyval(wsp,xx,[],mu);
+
+figure;
+semilogy(xm,ym,'o')
+hold on;
+semilogy(xx,abs(yy_k_best),'r')
+semilogy(xx,yy_log_3,'b')
+legend('wezly','best',' b)')

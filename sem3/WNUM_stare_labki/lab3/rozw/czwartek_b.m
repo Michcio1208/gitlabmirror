@@ -93,3 +93,38 @@ semilogy(N_tab2,blad_s,'b',N_tab2,blad_p,'r',N_tab2,blad_exp,'g',N_tab2,blad_r,'
 legend('spline','pchip','exp','wielomian z zad1')
 
 %% ZAD3
+M=25;
+k=1:M;
+xm=linspace(a,b,M);
+ym=y(xm).*(1+0.03*sin(41*k.^2));
+N_tab3=1:8;
+
+for i=1:numel(N_tab3)
+N=N_tab3(i);
+[wsp,~,mu]=polyfit(xm,ym,N);
+yy_k=polyval(wsp,xx,[],mu);
+blad(i)=max(abs(yy-yy_k)./yy);
+
+end
+%ln(Is)=p(2)*u+p(1)
+wsp_3=polyfit(xm,log(ym),1);
+n_est=1/(wsp_3(1)*vt);
+Is_est=exp(wsp_3(2));
+blad_est_n=abs(n_male-n_est)/n_male;
+blad_est_Is=abs(Is-Is_est)/Is;
+yy_log_3=Is_est*exp(xx/(n_est*vt));
+blad_log_3=max(abs(yy-yy_log_3)./yy);
+[~,idx__best]=min(blad);
+
+fprintf("dla najlepszego z a) czyli N=%d blad wyniosł %.6f\n",N_tab3(idx__best),blad(idx__best));
+fprintf("dla modelu z b) blad wyniosł %.6f\n",blad_log_3);
+
+[wsp_best,~,mu]=polyfit(xm,ym,N_tab3(idx__best));
+yy_k_best=polyval(wsp_best,xx,[],mu);
+
+figure;
+semilogy(xm,ym,'o')
+hold on;
+semilogy(xx,abs(yy_k_best),'r')
+semilogy(xx,yy_log_3,'b')
+legend('wezly','best',' b)')
