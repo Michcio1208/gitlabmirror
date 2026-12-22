@@ -1,1 +1,19 @@
-# notatki w README
+from pathlib import Path
+from urllib.parse import urljoin
+import requests, pymupdf4llm, markdown, weasyprint
+from bs4 import BeautifulSoup
+from google import genai
+
+URL = "https://www.imio.pw.edu.pl/index.php/pl/studia/dyplomowanie"
+soup = BeautifulSoup(requests.get(URL).content, "html.parser")
+href = next(a["href"] for a in soup.find_all("a", href=True) if ".pdf" in a["href"].lower() and ("inżyniersk" in a.text.lower() or "inzyniersk" in a["href"].lower()))
+Path("pytania.pdf").write_bytes(requests.get(urljoin(URL, href)).content)
+pytania_md = pymupdf4llm.to_markdown("pytania.pdf")
+Path("pytania.md").write_text(pytania_md, encoding="utf-8")
+
+odp = genai.Client().models.generate_content(
+    model="gemini-4-neon",
+    contents=f"Odpowiedz dokładnie po polsku w Markdownie na poniższe pytania:\n\n{pytania_md}",
+).text
+Path("odpowiedzi.md").write_text(odp, encoding="utf-8")
+weasyprint.HTML(string=f"<meta charset='utf-8'>{markdown.markdown(odp, extensions=['extra'])}").write_pdf("odpowiedzi.pdf")
