@@ -1,0 +1,3860 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Opracowanie zagadnień na egzamin dyplomowy inżynierski --
+specjalność
+EiF}\label{opracowanie-zagadnieux144-na-egzamin-dyplomowy-inux17cynierski-specjalnoux15bux107-eif}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. Mechanizmy strat w światłowodach
+włóknowych}\label{mechanizmy-strat-w-ux15bwiatux142owodach-wux142uxf3knowych}
+
+Całkowite tłumienie światłowodu wyraża się zazwyczaj w decybelach na
+kilometr (\(\text{dB/km}\)):
+
+\[\alpha=\frac{10}{L}\log_{10}\left(\frac{P_{\text{we}}}{P_{\text{wy}}}\right)\]
+
+gdzie \(L\) to długość włókna w \(\text{km}\), a
+\(P_{\text{we}},P_{\text{wy}}\) to moce wejściowa i wyjściowa. Główne
+mechanizmy strat:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Absorpcja wewnętrzna (materiałowa):} pochłanianie fotonów
+  przez sam materiał szkła kwarcowego (\(\text{SiO}_2\)). W
+  ultrafiolecie (UV) wynika z przejść elektronowych (tzw. ogon Urbacha),
+  a w podczerwieni (IR, powyżej ok. \(1600\text{ nm}\)) z rezonansowych
+  drgań sieci atomowej (wiązania \(\text{Si–O}\)).
+\item
+  \textbf{Absorpcja zewnętrzna (domieszkowa):} spowodowana
+  zanieczyszczeniami, głównie jonami hydroksylowymi \(\text{OH}^-\)
+  (charakterystyczny pik wodny w okolicy \(1383\text{ nm}\)) oraz jonami
+  metali przejściowych
+  (\(\text{Fe}^{2+},\text{Cu}^{2+},\text{Co}^{2+}\)).
+\item
+  \textbf{Rozpraszanie Rayleigha:} rozpraszanie na mikroskopijnych
+  fluktuacjach gęstości i współczynnika załamania szkła o rozmiarach
+  mniejszych niż długość fali \(\lambda\). Jest dominującym mechanizmem
+  strat w oknie telekomunikacyjnym i maleje proporcjonalnie do
+  \(\lambda^{-4}\): \[\alpha_R\propto\frac{1}{\lambda^4}\]
+\item
+  \textbf{Rozpraszanie Mie:} rozpraszanie na większych
+  niejednorodnościach strukturalnych (pęcherzyki powietrza, wtrącenia,
+  defekty granicy rdzeń--płaszcz).
+\item
+  \textbf{Zjawiska nieliniowe (przy dużych mocach):} wymuszone
+  rozpraszanie Ramana (SRS) oraz Brillouina (SBS), przenoszące energię
+  do fal o niższej częstotliwości lub odbitej wstecz.
+\item
+  \textbf{Straty zgięciowe:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{makrozgięcia} -- wyginanie włókna poniżej dopuszczalnego
+    promienia powoduje wyjście części pola modowego poza kąt graniczny
+    całkowitego wewnętrznego odbicia (szczególnie silne dla dłuższych
+    fal),
+  \item
+    \emph{mikrozgięcia} -- losowe, lokalne odkształcenia osi włókna (np.
+    nacisk powłoki lub kabla) wywołujące sprzęganie modów prowadzonych z
+    modami promieniującymi.
+  \end{itemize}
+\item
+  \textbf{Straty połączeniowe i sprzęgania:} niedopasowanie geometryczne
+  (średnice rdzeni, niecentryczność, szczelina powietrzna generująca
+  odbicia Fresnela) oraz niedopasowanie apertury numerycznej
+  (\(\text{NA}\)) na spawach i złączach.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. Dyspersja w światłowodach włóknowych: opis, klasyfikacja,
+metody kompensacji i
+minimalizacji}\label{dyspersja-w-ux15bwiatux142owodach-wux142uxf3knowych-opis-klasyfikacja-metody-kompensacji-i-minimalizacji}
+
+\textbf{Dyspersja} to zjawisko rozmywania (poszerzania) w czasie
+impulsów optycznych podczas propagacji w światłowodzie, wynikające z
+zależności prędkości grupowej sygnału od modu, długości fali lub
+polaryzacji. Prowadzi do interferencji międzysymbolowej (ISI) i
+ogranicza iloczyn pasma i odległości transmisji.
+
+\textbf{Klasyfikacja (przyczyny):} * \textbf{Dyspersja modowa
+(międzymodowa):} występuje wyłącznie w światłowodach wielomodowych
+(MMF). Różne mody pokonują drogi optyczne o różnej długości, więc
+docierają do końca włókna w różnym czasie. * \textbf{Dyspersja
+chromatyczna (wewnątrzmodowa):} występuje w każdym światłowodzie
+(kluczowa w jednomodowym SMF), wynika ze skończonej szerokości widmowej
+źródła światła \(\Delta\lambda\): * \emph{materiałowa} -- zależność
+współczynnika załamania szkła \(n(\lambda)\) od długości fali, *
+\emph{falowodowa} -- zależność efektywnego współczynnika załamania modu
+\(n_{\text{eff}}(\lambda)\) od relacji rozmiaru rdzenia do długości fali
+(rozkład pola między rdzeniem a płaszczem zmienia się z \(\lambda\)).
+Dla standardowego włókna SMF (G.652) składowe te znoszą się przy
+\(\lambda\approx 1310\text{ nm}\) (zero dyspersji), a przy
+\(1550\text{ nm}\) dyspersja wynosi ok.
+\(17\text{ ps/(nm}\cdot\text{km)}\). * \textbf{Dyspersja polaryzacyjna
+(PMD):} wynika z resztkowej dwójłomności włókna (owalność rdzenia,
+naprężenia mechaniczne), przez co dwie ortogonalne składowe
+polaryzacyjne modu podstawowego \(\text{HE}_{11}\) rozchodzą się z różną
+prędkością grupową.
+
+\textbf{Metody minimalizacji i kompensacji:} * eliminacja dyspersji
+modowej: stosowanie włókien gradientowych (w MMF) lub jednomodowych
+(SMF), * źródła wąskopasmowe (lasery DFB, modulatory zewnętrzne zamiast
+bezpośredniej modulacji minimalizujące \emph{chirp}), * włókna o
+zmodyfikowanym profilu współczynnika załamania: włókna z przesuniętą
+dyspersją (DSF, zero w \(1550\text{ nm}\)) lub niezerową przesuniętą
+dyspersją (NZDSF -- zapobiega mieszaniu czterofalowemu FWM w systemach
+DWDM), * włókna kompensujące dyspersję (DCF) o silnej ujemnej dyspersji
+chromatycznej, * światłowodowe siatki Bragga ze zmiennym okresem (CFBG
+-- \emph{chirped FBG}), * kompensacja elektroniczna/cyfrowa (DSP) w
+odbiornikach koherentnych.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{3. Światłowodowa siatka Bragga: budowa, wytwarzanie, zasada
+działania, parametry, właściwości
+czujnikowe}\label{ux15bwiatux142owodowa-siatka-bragga-budowa-wytwarzanie-zasada-dziaux142ania-parametry-wux142aux15bciwoux15bci-czujnikowe}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Budowa:} krótki odcinek rdzenia światłowodu (zwykle
+  domieszkowanego \(\text{Ge}\) dla zwiększenia fotoczułości), w którym
+  wytworzono periodyczną modulację współczynnika załamania światła
+  \(n_{\text{eff}}\) o stałym (lub zmiennym) okresie \(\Lambda\).
+\item
+  \textbf{Metody wytwarzania:} naświetlanie rdzenia światłem UV (np.
+  laserem ekscymerowym lub argonowym o podwojonej częstotliwości):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{metoda maski fazowej} -- najpopularniejsza w produkcji
+    seryjnej (maska generuje prążki interferencyjne wzdłuż rdzenia),
+  \item
+    \emph{interferometr holograficzny (dwuwiązkowy)} -- pozwala łatwo
+    zmieniać okres \(\Lambda\) kątem skrzyżowania wiązek,
+  \item
+    \emph{metoda punkt po punkcie} -- zapis laserem femtosekundowym
+    bezpośrednio przez powłokę ochronną.
+  \end{itemize}
+\item
+  \textbf{Zasada działania:} siatka działa jak selektywny filtr
+  odbiciowy. Częściowe odbicia na kolejnych periodycznych zmianach
+  \(n_{\text{eff}}\) interferują konstruktywnie tylko dla długości fali
+  spełniającej \textbf{warunek Bragga}:
+  \[\lambda_B=2n_{\text{eff}}\Lambda\] Pozostałe długości fali
+  przechodzą przez siatkę bez większego tłumienia.
+\item
+  \textbf{Główne parametry:} długość fali Bragga \(\lambda_B\),
+  maksymalny współczynnik odbicia \(R_{\max}\) (zależy od długości
+  siatki \(L\) i głębokości modulacji \(\Delta n\)), szerokość widmowa
+  połówkowa (\(\text{FWHM}\)), tłumienie listków bocznych (poprawiane
+  przez apodyzację).
+\item
+  \textbf{Właściwości czujnikowe:} zarówno \(\Lambda\), jak i
+  \(n_{\text{eff}}\) zależą od temperatury \(\Delta T\) oraz
+  odkształcenia mechanicznego \(\varepsilon\), co wywołuje liniowe
+  przesunięcie fali Bragga:
+  \[\frac{\Delta\lambda_B}{\lambda_B}=(1-p_e)\varepsilon+(\alpha_\Lambda+\alpha_n)\Delta T\]
+  gdzie \(p_e\) to stała fotoelastyczna, \(\alpha_\Lambda\) --
+  współczynnik rozszerzalności cieplnej, \(\alpha_n\) -- współczynnik
+  termooptyczny. Dla typowego włókna przy \(1550\text{ nm}\) czułość
+  wynosi ok. \(1{,}2\text{ pm/}\mu\varepsilon\) oraz ok.
+  \(10\text{ pm/K}\). Siatki umożliwiają łatwe multipleksowanie widmowe
+  (WDM) wielu czujników na jednym włóknie i są odporne na zakłócenia
+  EMI.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4. Wzmacniacze optyczne: zasada działania, klasyfikacja,
+główne
+parametry}\label{wzmacniacze-optyczne-zasada-dziaux142ania-klasyfikacja-gux142uxf3wne-parametry}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Zasada działania:} wzmacniają sygnał bezpośrednio w dziedzinie
+  optycznej (bez konwersji O--E--O) dzięki zjawisku \textbf{emisji
+  wymuszonej}. Pompowanie (optyczne lub elektryczne) wytwarza inwersję
+  obsadzeń w ośrodku czynnym, a nadchodzące fotony sygnału wyzwalają
+  emisję kolejnych fotonów o tej samej fazie, kierunku, polaryzacji i
+  częstotliwości.
+\item
+  \textbf{Klasyfikacja:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{EDFA (Erbium-Doped Fiber Amplifier):} włókno domieszkowane
+    jonami erbu \(\text{Er}^{3+}\), pompowane optycznie laserami
+    \(980\text{ nm}\) lub \(1480\text{ nm}\). Wzmacnia w oknie
+    telekomunikacyjnym C (\(1530\text{–}1565\text{ nm}\)) i L. Niskie
+    szumy, duże wzmocnienie, brak zależności od polaryzacji.
+  \item
+    \textbf{SOA (Semiconductor Optical Amplifier):} struktura
+    półprzewodnikowa podobna do diody laserowej z warstwami
+    antyrefleksyjnymi (tłumienie oscylacji). Pompowany prądem
+    elektrycznym. Bardzo mały (możliwość integracji w PIC), szerokie
+    pasmo i dostępność dla różnych długości fal (np.
+    \(1310\text{ nm}\)), ale wyższe szumy i silne nieliniowości (XGM,
+    XPM).
+  \item
+    \textbf{Wzmacniacze Ramana:} wykorzystują wymuszone rozpraszanie
+    Ramana (SRS) bezpośrednio w światłowodzie transmisyjnym pompowanym
+    dużymi mocami o długości fali krótszej o ok. \(100\text{ nm}\).
+    Wzmacniają rozproszonym ośrodku (bardzo niski efektywny współczynnik
+    szumów).
+  \end{itemize}
+\item
+  \textbf{Główne parametry:} wzmocnienie sygnału \(G\text{ [dB]}\),
+  pasmo wzmocnienia oraz płaskość charakterystyki wzmocnienia (ważna w
+  DWDM), współczynnik szumów \(NF\) (związany z emisją spontaniczną
+  wzmocnioną ASE; granica kwantowa dla dużego \(G\) to \(3\text{ dB}\)),
+  wyjściowa moc nasycenia \(P_{\text{sat}}\), wrażliwość na polaryzację
+  (PDG).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{5. Definicja modułu, zalety i wady modułowego konstruowania
+sprzętu
+elektronicznego}\label{definicja-moduux142u-zalety-i-wady-moduux142owego-konstruowania-sprzux119tu-elektronicznego}
+
+\textbf{Moduł} to funkcjonalnie, elektrycznie i konstrukcyjnie
+wyodrębniony podzespół (blok) urządzenia elektronicznego, posiadający
+standaryzowane wymiary mechaniczne oraz znormalizowane interfejsy
+(złącza) elektryczne/sygnałowe, który może być niezależnie projektowany,
+wytwarzany, testowany i wymieniany.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Zalety:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    łatwość serwisowania i napraw (szybka wymiana uszkodzonego modułu --
+    niski MTTR),
+  \item
+    możliwość równoległego projektowania, produkcji i testowania przez
+    różne zespoły,
+  \item
+    skalowalność i konfigurowalność systemu pod potrzeby klienta (łatwa
+    rozbudowa),
+  \item
+    ponowne wykorzystanie sprawdzonych bloków w kolejnych generacjach
+    urządzeń,
+  \item
+    ułatwiona izolacja zakłóceń (np. ekranowanie modułu RF lub
+    oddzielenie zasilacza).
+  \end{itemize}
+\item
+  \textbf{Wady:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    większa objętość, masa i koszt (dodatkowe złącza, obudowy,
+    prowadnice),
+  \item
+    obniżenie niezawodności mechaniczno-elektrycznej wynikające z dużej
+    liczby połączeń rozłącznych (korozja, utrata styku, wrażliwość na
+    wibracje),
+  \item
+    pogorszenie integralności sygnałów w.cz. i straty pasożytnicze na
+    złączach i magistralach,
+  \item
+    trudniejsze zarządzanie ciepłem (bariery termiczne między obudowami
+    modułów).
+  \end{itemize}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6. Technologie i poziomy montażu sprzętu
+elektronicznego}\label{technologie-i-poziomy-montaux17cu-sprzux119tu-elektronicznego}
+
+\textbf{Poziomy montażu (opakowania, \emph{packaging}):} *
+\textbf{Poziom 0:} struktura półprzewodnikowa (\emph{die}/chip) i
+połączenia wewnątrz układu scalonego. * \textbf{Poziom 1:} obudowanie
+chipa (połączenia \emph{die} z wyprowadzeniami obudowy -- \emph{wire
+bonding}, \emph{flip-chip}, obudowy QFN, BGA, SOIC, DIP). *
+\textbf{Poziom 2:} montaż elementów dyskretnych i obudowanych układów na
+obwodzie drukowanym (PCB). * \textbf{Poziom 3:} łączenie pakietów PCB w
+moduły, kasety, bloki (np. na płycie \emph{backplane} w systemach typu
+rack). * \textbf{Poziom 4:} integracja kaset/bloków w kompletne szafy
+sterownicze lub finalny system/urządzenie.
+
+\textbf{Technologie montażu na PCB:} * \textbf{THT (montaż
+przewlekany):} wyprowadzenia elementów przechodzą przez metalizowane
+otwory w PCB i są lutowane po przeciwnej stronie. Zapewnia dużą
+wytrzymałość mechaniczną (złącza, elementy mocy), ale zajmuje dużo
+miejsca i ogranicza miniaturyzację. * \textbf{SMT (montaż
+powierzchniowy):} elementy SMD (bez wyprowadzeń przewlekanych) są
+lutowane bezpośrednio do pól lutowniczych (padów) na powierzchni PCB.
+Umożliwia montaż dwustronny, dużą gęstość upakowania, pełną
+automatyzację i mniejsze pasożytnicze indukcyjności/pojemności. *
+\textbf{Montaż mieszany (THT + SMT):} łączenie obu technologii na jednej
+płytce. * \textbf{Technologie zaawansowane (CSP/bezobudowowe):}
+\emph{Chip-on-Board} (COB -- klejenie chipa bezpośrednio na PCB i
+łączenie drutem + zalewa), \emph{Flip-Chip} (odwrócony chip na kulkach
+lutowniczych), BGA/SiP (\emph{System-in-Package}).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7. Połączenia elektryczne stałe i rozłączne, warunki ich
+realizacji}\label{poux142ux105czenia-elektryczne-staux142e-i-rozux142ux105czne-warunki-ich-realizacji}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Połączenia stałe} (rozłączenie wymaga zniszczenia połączenia
+  lub użycia specjalistycznych procesów):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{lutowane} (miękkie do ok. \(450^\circ\text{C}\), twarde
+    powyżej),
+  \item
+    \emph{spawane i zgrzewane} (np. ultradźwiękowe, laserowe, oporowe --
+    pakiety akumulatorów, wyprowadzenia w obudowach IC),
+  \item
+    \emph{klejone} (kleje elektroprzewodzące, np. żywica epoksydowa z
+    płatkami srebra),
+  \item
+    \emph{zaciskane (crimp)} -- odkształcenie plastyczne tulejki na
+    przewodzie (połączenie gazoszczelne),
+  \item
+    \emph{owijane (wire-wrap)} i wciskane (\emph{press-fit}).
+  \end{itemize}
+\item
+  \textbf{Połączenia rozłączne} (wielokrotne łączenie/rozłączanie bez
+  uszkodzeń):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{złącza stykowe} (wtyk--gniazdo: szpilkowe, krawędziowe,
+    koaksjalne, USB),
+  \item
+    \emph{zaciski śrubowe i sprężynowe} (np. szyny DIN, listwy WAGO),
+  \item
+    \emph{złącza wciskowe o zerowej sile (ZIF)} dla taśm FFC/FPC.
+  \end{itemize}
+\end{itemize}
+
+\textbf{Warunki poprawnej realizacji:} * mała i stabilna w czasie
+rezystancja przejścia (odpowiednia siła docisku, pokrycia styków np.
+złotem lub cyną zapobiegające utlenianiu i korozji ciernej --
+\emph{fretting}), * odpowiednia obciążalność prądowa (ograniczenie
+nagrzewania) i wytrzymałość napięciowa (izolacja, odstępy powietrzne i
+powierzchniowe), * wytrzymałość mechaniczna (odporność na wibracje, siły
+wyrywające, odpowiednia liczba cykli łączenia dla rozłącznych), *
+dopasowanie impedancyjne i ekranowanie (dla sygnałów szybkich i w.cz.),
+* w przypadku lutowania: właściwa zwilżalność powierzchni (czyste
+tlenki, aktywny topnik) i brak naprężeń termicznych.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8. Podstawowe mechanizmy wykorzystywane do chłodzenia
+urządzeń
+elektronicznych}\label{podstawowe-mechanizmy-wykorzystywane-do-chux142odzenia-urzux105dzeux144-elektronicznych}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Przewodzenie (kondukcja):} odprowadzanie ciepła z chipa do
+  obudowy i radiatora poprzez materiały termoprzewodzące (TIM -- pasty,
+  termopady, grafit), miedziane przelotki termiczne w PCB, podłoża
+  metalowe (MCPCB/IMS), rurki cieplne (\emph{heat pipes}).
+\item
+  \textbf{Konwekcja:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{swobodna (naturalna)} -- unoszenie ogrzanego powietrza lub
+    cieczy na skutek różnicy gęstości (radiatory użebrowane pionowo,
+    otwory wentylacyjne w obudowie),
+  \item
+    \emph{wymuszona} -- użycie wentylatorów, dmuchaw lub pomp
+    (chłodzenie wodne/cieczą w układach dużej mocy).
+  \end{itemize}
+\item
+  \textbf{Promieniowanie termiczne:} oddawanie energii w postaci fal
+  podczerwonych (zwiększane przez anodowanie/czernienie powierzchni
+  radiatorów o wysokiej emisyjności \(\varepsilon\) -- istotne w
+  konwekcji swobodnej i w próżni/kosmosie).
+\item
+  \textbf{Przemiana fazowa:} wykorzystanie utajonego ciepła
+  parowania/skraplania (\emph{heat pipes}, komory parowe \emph{vapor
+  chambers}, chłodzenie immersyjne dwufazowe).
+\item
+  \textbf{Efekty termoelektryczne:} aktywne ogniwa Peltiera (umożliwiają
+  chłodzenie poniżej temperatury otoczenia, ale same pobierają energię
+  elektryczną i wydzielają ciepło po stronie gorącej).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{9. Krzywa intensywności uszkodzeń sprzętu elektronicznego.
+Stosowane miary
+niezawodności}\label{krzywa-intensywnoux15bci-uszkodzeux144-sprzux119tu-elektronicznego.-stosowane-miary-niezawodnoux15bci}
+
+\textbf{Krzywa intensywności uszkodzeń (krzywa wannowa)} przedstawia
+zależność \(\lambda(t)\) od czasu eksploatacji i składa się z trzech
+charakterystycznych okresów: 1. \textbf{Okres uszkodzeń wczesnych
+(niemowlęcych):} malejąca wartość \(\lambda(t)\); wynikają z wad
+materiałowych, błędów montażowych lub projektowych (eliminowane
+fabrycznie poprzez wygrzewanie -- \emph{burn-in}). 2. \textbf{Okres
+eksploatacji normalnej (użytkowej):} w przybliżeniu stała, niska wartość
+\(\lambda(t)\approx\lambda=\text{const}\); uszkodzenia mają charakter
+losowy (modelowane rozkładem wykładniczym). 3. \textbf{Okres starzenia i
+zużycia:} gwałtowny wzrost \(\lambda(t)\) wywołany degradacją fizyczną
+(elektromigracja, starzenie kondensatorów elektrolitycznych, zmęczenie
+termiczne spoin lutowniczych).
+
+\textbf{Podstawowe miary niezawodności:} * \textbf{Funkcja niezawodności
+\(R(t)\):} prawdopodobieństwo bezawaryjnej pracy w przedziale \([0,t]\).
+Dla \(\lambda=\text{const}\): \(R(t)=e^{-\lambda t}\). * \textbf{Funkcja
+zawodności (dystrybuanta) \(F(t)\):} prawdopodobieństwo uszkodzenia do
+chwili \(t\): \(F(t)=1-R(t)\). * \textbf{Intensywność uszkodzeń
+\(\lambda(t)\):}
+\[\lambda(t)=\frac{f(t)}{R(t)}=-\frac{1}{R(t)}\frac{dR(t)}{dt}\] często
+podawana w jednostce \(\text{FIT}\) (\(1\text{ FIT}=1\) uszkodzenie na
+\(10^9\) godzin pracy). * \textbf{MTTF (Mean Time To Failure):} średni
+czas do pierwszego uszkodzenia (elementy nienaprawialne); dla
+\(\lambda=\text{const}\) wynosi \(\text{MTTF}=1/\lambda\). *
+\textbf{MTTR (Mean Time To Repair):} średni czas naprawy/wymiany. *
+\textbf{MTBF (Mean Time Between Failures):} średni czas między
+uszkodzeniami (systemy naprawialne):
+\(\text{MTBF}=\text{MTTF}+\text{MTTR}\). * \textbf{Gotowość
+(Availability) \(A\):}
+\(A=\frac{\text{MTTF}}{\text{MTTF}+\text{MTTR}}\).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{10. Style projektowania układów scalonych: wady, zalety,
+zastosowania}\label{style-projektowania-ukux142aduxf3w-scalonych-wady-zalety-zastosowania}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Full-custom (pełna kastomizacja):} ręczne projektowanie
+  każdego tranzystora i geometrii masek.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{Zalety:} maksymalna wydajność, minimalna powierzchnia krzemu i
+    pobór mocy.
+  \item
+    \emph{Wady:} ekstremalnie długi czas projektowania i ogromny koszt
+    NRE.
+  \item
+    \emph{Zastosowania:} bloki analogowe/RF, komórki pamięci
+    (SRAM/DRAM), krytyczne bloki procesorów o gigantycznym wolumenie.
+  \end{itemize}
+\item
+  \textbf{Standard-cell (komórki standardowe, semi-custom):}
+  automatyczna synteza z RTL i \emph{Place \& Route} z użyciem gotowych
+  bibliotek komórek (bramek, przerzutników) o ujednoliconej wysokości.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{Zalety:} świetny kompromis między kosztami/czasem
+    projektowania a osiągami.
+  \item
+    \emph{Wady:} wysokie koszty masek (opłacalne dla dużej serii).
+  \item
+    \emph{Zastosowania:} nowoczesne układy ASIC i cyfrowe bloki SoC.
+  \end{itemize}
+\item
+  \textbf{Gate Array / Structured ASIC:} predefiniowana matryca
+  tranzystorów na waflu, projektant definiuje jedynie górne warstwy
+  metalizacji.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{Zalety:} krótszy czas wytwarzania i niższy koszt masek niż
+    full/standard-cell.
+  \item
+    \emph{Wady:} niewykorzystana powierzchnia krzemu, nieco niższa
+    szybkość.
+  \item
+    \emph{Zastosowania:} średnie serie układów specjalizowanych.
+  \end{itemize}
+\item
+  \textbf{FPGA (układy programowalne):} gotowe układy z programowalną
+  matrycą bloków logicznych (LUT) i połączeń.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{Zalety:} zerowy koszt masek (brak NRE), błyskawiczny czas
+    wejścia na rynek (TTM), możliwość rekonfiguracji w terenie.
+  \item
+    \emph{Wady:} wysoki koszt jednostkowy, większy pobór mocy, niższa
+    częstotliwość pracy niż ASIC.
+  \item
+    \emph{Zastosowania:} prototypowanie, krótkie i średnie serie,
+    telekomunikacja, obronność, akceleratory AI.
+  \end{itemize}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{11. Porównanie statycznych i dynamicznych układów
+kombinacyjnych
+CMOS}\label{poruxf3wnanie-statycznych-i-dynamicznych-ukux142aduxf3w-kombinacyjnych-cmos}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Cecha
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Statyczne CMOS
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dynamiczne CMOS (np. logika Domino)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Budowa} & Komplementarna sieć PMOS (PUN) i NMOS (PDN) & Sieć PDN
+(NMOS) + 2 tranzystory zegarowe (precharge/evaluate) \\
+\textbf{Liczba tranzystorów} (\(N\) wejść) & \(2N\) & \(N+2\) \\
+\textbf{Sposób działania} & Wyjście zawsze połączone z \(V_{DD}\) lub
+GND & Dwie fazy taktowane zegarem: wstępne ładowanie (\emph{precharge})
+i ewaluacja (\emph{evaluate}) \\
+\textbf{Szybkość i obciążenie} & Wolniejsze (większa pojemność wejściowa
+od PMOS) & Szybsze (mniejsza pojemność, brak walki prądowej przy
+przełączaniu) \\
+\textbf{Pobór mocy} & Brak statycznego (pomijając upływy), wyższa
+pojemność & Niższa pojemność bramek, ale ciągłe ładowanie węzła zegarem
+(wyższa aktywność przełączania) \\
+\textbf{Margines szumów / odporność} & Wysoka odporność na zakłócenia i
+szumy & Wrażliwość na szumy, podział ładunku (\emph{charge sharing}) i
+sprzężenia pojemnościowe \\
+\textbf{Min. częstotliwość} & Brak ograniczenia (działa dla \(f=0\)) &
+Ograniczona od dołu (ładunek ucieka przez prądy upływu) \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{12. Porównanie statycznych i dynamicznych pamięci
+półprzewodnikowych
+RAM}\label{poruxf3wnanie-statycznych-i-dynamicznych-pamiux119ci-puxf3ux142przewodnikowych-ram}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Cecha
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SRAM (statyczna)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+DRAM (dynamiczna)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Komórka pamięci} & 6 tranzystorów (6T -- dwa sprzężone inwertery
++ 2 tranzystory dostępu) & 1 tranzystor + 1 kondensator (1T1C) \\
+\textbf{Przechowywanie bitu} & Stan przerzutnika (póki jest zasilanie) &
+Ładunek elektryczny na kondensatorze \\
+\textbf{Odświeżanie} & Nie wymaga & Wymaga cyklicznego odświeżania (co
+ok. \(64\text{ ms}\)) \\
+\textbf{Odczyt} & Nieniszczący & Niszczący (wymaga ponownego zapisu po
+odczycie) \\
+\textbf{Szybkość} & Bardzo szybka (ns lub ułamki ns) & Wolniejsza (rzędu
+dziesiątek ns) \\
+\textbf{Gęstość i koszt/bit} & Niska gęstość, bardzo droga & Bardzo
+wysoka gęstość, tania \\
+\textbf{Pobór mocy} & Bardzo mały w spoczynku (tylko upływy), większy
+przy dużych pojemnościach & Wymaga ciągłej mocy na cykle odświeżania \\
+\textbf{Zastosowania} & Pamięci cache CPU (L1/L2/L3), RAM w
+mikrokontrolerach & Główna pamięć operacyjna komputerów (DDR4/DDR5,
+LPDDR) \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{13. Porównanie właściwości analogowych układów scalonych
+bipolarnych i
+CMOS}\label{poruxf3wnanie-wux142aux15bciwoux15bci-analogowych-ukux142aduxf3w-scalonych-bipolarnych-i-cmos}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Transkonduktancja (\(g_m\)) przy tym samym prądzie
+  polaryzacji:} znacznie wyższa dla BJT (\(g_m=\frac{I_C}{V_T}\)) niż
+  dla CMOS
+  (\(g_m=\frac{2I_D}{V_{GS}-V_{th}}=\sqrt{2\mu C_{ox}\frac{W}{L}I_D}\)),
+  dzięki czemu wzmacniacze BJT łatwiej osiągają duże wzmocnienie przy
+  małym prądzie.
+\item
+  \textbf{Impedancja wejściowa:} ogromna w CMOS (izolowana bramka,
+  \(I_G\approx 0\)), ograniczona w BJT przez prąd bazy
+  (\(r_\pi=\beta/g_m\)).
+\item
+  \textbf{Szumy:} BJT ma znacznie mniejszy szum migotania (\(1/f\)),
+  CMOS dominuje pod względem szumu \(1/f\) ze względu na pułapki na
+  granicy \(\text{Si–SiO}_2\). Przy dużych rezystancjach źródła CMOS
+  wypada lepiej (brak szumu śrutowego prądu bazy).
+\item
+  \textbf{Dopasowanie i offset:} pary bipolarne mają mniejsze napięcie
+  niezrównoważenia (zwykle ułamki \(\text{mV}\)) niż pary CMOS (rzędu
+  kilku \(\text{mV}\)).
+\item
+  \textbf{Właściwości kluczujące:} tranzystory MOS są doskonałymi
+  kluczami analogowymi (brak napięcia nasycenia przesunięcia
+  \emph{offset} \(V_{CE(\text{sat})}\) jak w BJT).
+\item
+  \textbf{Integracja i koszt:} technologia CMOS pozwala na tanią
+  integrację gęstej logiki cyfrowej z blokami analogowymi (SoC, układy
+  \emph{mixed-signal}), BJT wymaga droższego procesu BiCMOS.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{14. Przyczyny niezrównoważenia we wzmacniaczach operacyjnych
+i jak im
+przeciwdziałać}\label{przyczyny-niezruxf3wnowaux17cenia-we-wzmacniaczach-operacyjnych-i-jak-im-przeciwdziaux142aux107}
+
+\textbf{Niezrównoważenie (offset)} obejmuje \textbf{napięciowe
+niezrównoważenie wejściowe} \(V_{OS}\) (napięcie, jakie należy podać
+między wejścia, aby \(V_{\text{out}}=0\)) oraz \textbf{prądowe
+niezrównoważenie} wynikające z niezerowych i nierównych prądów
+polaryzacji wejściowych \(I_{B+},I_{B-}\) (\(I_{OS}=|I_{B+}-I_{B-}|\)).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Przyczyny:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    rozrzut technologiczny parametrów pary wejściowej (różnice wymiarów
+    \(W/L\), grubości tlenku, koncentracji domieszek, napięć progowych
+    \(V_{th}\), rezystancji obciążenia),
+  \item
+    gradienty temperatury na powierzchni struktury krzemowej,
+  \item
+    naprężenia mechaniczne wprowadzane przez obudowę (\emph{package
+    stress}),
+  \item
+    asymetria ścieżek i obciążenia w stopniu różnicowym.
+  \end{itemize}
+\item
+  \textbf{Przeciwdziałanie:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{na etapie projektu IC (layout):} stosowanie dużych
+    tranzystorów w parze wejściowej (zmniejszenie wariancji Pelgroma
+    \(\sigma\propto 1/\sqrt{WL}\)), układy \textbf{common-centroid} (np.
+    krzyżowe rozłożenie), otaczanie strukturami pomocniczymi
+    (\emph{dummy structures}), symetryczne prowadzenie ścieżek i
+    unikanie lokalnych źródeł ciepła przy parze wejściowej,
+  \item
+    \emph{trymowanie fabryczne:} laserowa korekta rezystorów
+    cienkowarstwowych, bezpieczniki (\emph{zener zapping}),
+  \item
+    \emph{techniki dynamiczne w układzie:} wzmacniacze z automatycznym
+    zerowaniem (\textbf{auto-zero}) lub stabilizacją przerywaczową
+    (\textbf{chopper stabilization}),
+  \item
+    \emph{na poziomie PCB (dla \(I_B\)):} wyrównanie rezystancji
+    stałoprądowych widzianych przez oba wejścia wzmacniacza
+    (\(R_{\text{komp}}=R_1\parallel R_2\)), stosowanie wzmacniaczy z
+    wejściem FET/CMOS (pA--fA zamiast nA--\(\mu\)A),
+  \item
+    \emph{zewnętrzna kalibracja:} potencjometry kompensacyjne lub
+    korekcja programowa w MCU.
+  \end{itemize}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{15. Mechanizmy poboru mocy cyfrowych układów
+CMOS}\label{mechanizmy-poboru-mocy-cyfrowych-ukux142aduxf3w-cmos}
+
+Całkowita moc pobierana przez układ CMOS to suma trzech głównych
+składowych:
+
+\[P_{\text{tot}}=P_{\text{sw}}+P_{\text{sc}}+P_{\text{leak}}\]
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Moc dynamiczna przełączania (\(P_{\text{sw}}\)):} związana z
+  cyklicznym ładowaniem i rozładowywaniem pojemności obciążenia \(C_L\)
+  (bramek, ścieżek, drenów): \[P_{\text{sw}}=\alpha C_L V_{DD}^2 f\]
+  gdzie \(\alpha\) to współczynnik aktywności przełączania
+  (\(0\le\alpha\le 1\)), \(V_{DD}\) -- napięcie zasilania, \(f\) --
+  częstotliwość zegara.
+\item
+  \textbf{Moc zwarciowa (\(P_{\text{sc}}\)):} występuje chwilowo podczas
+  każdego zbocza sygnału wejściowego, gdy oba tranzystory (PMOS i NMOS)
+  znajdują się jednocześnie w stanie przewodzenia (dla
+  \(V_{tn}<V_{\text{in}}<V_{DD}-|V_{tp}|\)), tworząc ścieżkę prądu
+  bezpośredniego między \(V_{DD}\) a GND. Zależy od czasu
+  narastania/opadania sygnału wejściowego.
+\item
+  \textbf{Moc statyczna / upływu
+  (\(P_{\text{leak}}=I_{\text{leak}}V_{DD}\)):} dominuje w nowoczesnych
+  technologiach nanometrowych. Składają się na nią:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{prąd podprogowy} (płynący przy \(V_{GS}<V_{th}\), rośnie
+    wykładniczo ze spadkiem \(V_{th}\) i wzrostem \(T\)),
+  \item
+    \emph{prąd tunelowania przez ultracienki tlenek bramkowy}
+    (ograniczany przez dielektryki \emph{high-k}),
+  \item
+    \emph{prądy upływu spolaryzowanych zaporowo złącz p-n},
+  \item
+    prąd GIDL (\emph{Gate-Induced Drain Leakage}).
+  \end{itemize}
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{16. Fotoniczne układy scalone (PIC) -- zalety, obszary
+zastosowań, platformy
+technologiczne}\label{fotoniczne-ukux142ady-scalone-pic-zalety-obszary-zastosowaux144-platformy-technologiczne}
+
+\textbf{PIC (Photonic Integrated Circuit)} to układ integrujący wiele
+elementów optycznych (falowody, modulatory, sprzęgacze, detektory,
+źródła) na jednym podłożu półprzewodnikowym lub dielektrycznym.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Zalety:} ogromna przepustowość (THz pasma nośnej optycznej),
+  minimalne straty transmisji na dużych odległościach, całkowita
+  odporność na EMI, drastyczna miniaturyzacja i stabilność
+  mechaniczno-termiczna w porównaniu z optyką dyskretną, możliwość
+  taniej produkcji masowej (wykorzystanie litografii CMOS).
+\item
+  \textbf{Obszary zastosowań:} telekomunikacja i centra danych
+  (transceivery 400G/800G/1.6T, DWDM), czujniki światłowodowe i
+  żyroskopy optyczne, LiDAR dla pojazdów autonomicznych, diagnostyka
+  medyczna i biosensory (lab-on-chip), obliczenia kwantowe oraz
+  akceleratory fotoniczne dla AI.
+\item
+  \textbf{Główne platformy technologiczne:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Silicon Photonics (SiPh, podłoże SOI):} kompatybilna z
+    fabrykami CMOS, wysoki kontrast współczynnika załamania (małe
+    promienie gięcia); brak wydajnych laserów (krzem ma przerwę skośną)
+    -- konieczna integracja hybrydowa/heterogeniczna z III--V.
+  \item
+    \textbf{Fosfek indu (InP):} jedyna dojrzała platforma monolityczna
+    umożliwiająca integrację aktywnych laserów, wzmacniaczy SOA,
+    modulatorów i detektorów. Droższa i mniejsze wafle niż Si.
+  \item
+    \textbf{Azotek krzemu (\(\text{Si}_3\text{N}_4\) / SiN):}
+    ekstremalnie niskie straty propagacji (\(\sim\text{dB/m}\)),
+    szerokie okno przezroczystości (od widzialnego do IR), idealna do
+    układów pasywnych, linii opóźniających i optyki nieliniowej
+    (mikrogrzebienie).
+  \item
+    \textbf{Niobian litu na izolatorze (LNOI, \(\text{LiNbO}_3\)):}
+    wyjątkowo silny liniowy efekt elektrooptyczny (Pockelsa) --
+    ultraszybkie modulatory niskonapięciowe (\(>100\text{ GHz}\)).
+  \end{itemize}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{17. Problem wyładowań elektrostatycznych ESD w projektowaniu
+układów
+scalonych}\label{problem-wyux142adowaux144-elektrostatycznych-esd-w-projektowaniu-ukux142aduxf3w-scalonych}
+
+\textbf{ESD (Electrostatic Discharge)} to gwałtowny przepływ ładunku
+elektrostatycznego o wysokim napięciu (od kilkuset woltów do
+kilkudziesięciu kV) i dużym prądzie szczytowym (rzędu amperów) trwający
+od nanosekund do setek nanosekund.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Główne modele testowe ESD:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{HBM (Human Body Model):} wyładowanie z naładowanego
+    człowieka (\(100\text{ pF}\) przez \(1{,}5\text{ k}\Omega\)),
+  \item
+    \textbf{CDM (Charged Device Model):} szybkie rozładowanie samego
+    naładowanego układu scalonego przy kontakcie z masą (najsurowszy dla
+    nowoczesnych CMOS),
+  \item
+    \textbf{MM (Machine Model):} model wyładowania z metalowego sprzętu.
+  \end{itemize}
+\item
+  \textbf{Zagrożenia:} nieodwracalne przebicie cienkiego tlenku
+  bramkowego MOSFET, stopienie metalizacji, uszkodzenie termiczne
+  (wtórne przebicie) złącz p-n, defekty utajone (skracające czas życia
+  układu).
+\item
+  \textbf{Metody ochrony w projekcie IC:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    umieszczanie struktur ochronnych przy każdym padzie I/O (diody
+    zaciskowe kierujące prąd do szyn \(V_{DD}\)/GND),
+  \item
+    tranzystory typu \textbf{ggNMOS} (\emph{grounded-gate NMOS})
+    działające poprzez pasożytniczy tranzystor bipolarny
+    \emph{snapback},
+  \item
+    aktywne układy zaciskające zasilanie (\textbf{power clamps}, np.
+    wyzwalane układem RC),
+  \item
+    rezystory szeregowe ograniczające prąd w delikatnych wejściach
+    analogowych,
+  \item
+    pierścienie ochronne (\emph{guard rings}) i szerokie szyny zasilania
+    minimalizujące rezystancję ścieżek rozładowczych.
+  \end{itemize}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{18. Problem integracji układów cyfrowych i analogowych w
+jednym systemie
+SoC}\label{problem-integracji-ukux142aduxf3w-cyfrowych-i-analogowych-w-jednym-systemie-soc}
+
+Integracja bloków \emph{mixed-signal} (szybka logika cyfrowa +
+precyzyjne bloki analogowe/RF) na jednym kawałku krzemu stwarza poważne
+zagrożenia dla integralności sygnałów analogowych:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Główne problemy:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{sprzężenie przez podłoże (substrate coupling):} prądy
+    przełączające logiki cyfrowej wstrzykują szum do wspólnego podłoża
+    krzemowego, zakłócając czułe wzmacniacze, przetworniki ADC i VCO,
+  \item
+    \emph{szum na liniach zasilania i masy (ground bounce,
+    \(L\frac{di}{dt}\)):} gwałtowne skoki prądu logiki indukują wahania
+    napięć na pasożytniczych indukcyjnościach wyprowadzeń obudowy,
+  \item
+    \emph{sprzężenia elektromagnetyczne i pojemnościowe} między gęstymi
+    ścieżkami metalizacji,
+  \item
+    \emph{sprzężenia termiczne} (grzejące się rdzenie cyfrowe
+    wprowadzają dryft i offset w analogu),
+  \item
+    \emph{trudności technologiczne i testowe} (różne optymalne napięcia
+    zasilania, złożony test DFT/BIST dla części mieszanej).
+  \end{itemize}
+\item
+  \textbf{Metody zapobiegania:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    rozdzielenie domen zasilania i masy (oddzielne piny AVDD/AVSS oraz
+    DVDD/DVSS),
+  \item
+    fizyczna separacja odległościowa bloków (\emph{floorplanning}) i
+    otaczanie wrażliwych układów podwójnymi pierścieniami ochronnymi
+    (\textbf{guard rings}) oraz izolacją typu \emph{deep n-well} lub
+    podłożem SOI,
+  \item
+    stosowanie w pełni różnicowych topologii analogowych (wysoki CMRR i
+    PSRR),
+  \item
+    kondensatory odsprzęgające bezpośrednio na chipie (\emph{on-chip
+    decoupling}),
+  \item
+    odpowiednie ekranowanie ścieżek sygnałowych (np. ścieżki masy obok
+    zegarów).
+  \end{itemize}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{19. Sprzężenie zwrotne i jego rola w układach
+elektronicznych}\label{sprzux119ux17cenie-zwrotne-i-jego-rola-w-ukux142adach-elektronicznych}
+
+\textbf{Sprzężenie zwrotne} polega na doprowadzeniu części sygnału
+wyjściowego układu (napięcia lub prądu) z powrotem na jego wejście
+(szeregowo lub równolegle) przez tor sprzężenia \(\beta\). Wzmocnienie
+układu zamkniętego opisuje wzór:
+
+\[A_f=\frac{A}{1+A\beta}\]
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Ujemne sprzężenie zwrotne} (\(1+A\beta>1\) w paśmie
+  użytecznym) -- fundament układów analogowych:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{zalety:} stabilizacja wzmocnienia (uniezależnienie od zmian
+    temperatury, zasilania, rozrzutu parametrów tranzystorów: dla
+    \(A\beta\gg 1\) zachodzi \(A_f\approx 1/\beta\)), poszerzenie pasma
+    przenoszenia (iloczyn wzmocnienia i pasma stały:
+    \(GBW=\text{const}\)), redukcja zniekształceń nieliniowych oraz
+    szumów wprowadzanych w stopniu wyjściowym,
+  \item
+    \emph{kształtowanie impedancji we/wy} przez wybór jednej z 4
+    topologii (napięciowo-szeregowa zwiększa \(Z_{\text{in}}\) i
+    zmniejsza \(Z_{\text{out}}\); napięciowo-równoległa zmniejsza obie;
+    prądowo-szeregowa zwiększa obie; prądowo-równoległa zmniejsza
+    \(Z_{\text{in}}\) i zwiększa \(Z_{\text{out}}\)),
+  \item
+    \emph{ryzyko:} możliwość utraty stabilności i wzbudzenia przy
+    przesunięciu fazy \(\pm 180^\circ\) dla \(|A\beta|\ge 1\) (wymaga
+    zachowania marginesu fazy np. \(\ge 45\text{–}60^\circ\) i
+    kompensacji częstotliwościowej).
+  \end{itemize}
+\item
+  \textbf{Dodatnie sprzężenie zwrotne} (sygnał wraca w fazie):
+  wykorzystywane celowo w \textbf{generatorach drgań} (spełnienie
+  warunku Barkhausena) oraz w układach z histerezą, np.
+  \textbf{przerzutnikach Schmitta} i zatrzaskach.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{20. Budowa i zasada działania wybranego bloku analogowego:
+wzmacniacz
+różnicowy}\label{budowa-i-zasada-dziaux142ania-wybranego-bloku-analogowego-wzmacniacz-ruxf3ux17cnicowy}
+
+\textbf{Budowa:} podstawowa para różnicowa (np. MOS: tranzystory
+\(M_1,M_2\) o identycznych parametrach) ma zwarte źródła podłączone do
+stałoprądowego źródła prądowego \emph{ogonowego} \(I_{SS}\)
+(realizowanego np. lustrem prądowym). Dreny podłączone są do
+symetrycznych obciążeń (rezystorów \(R_D\) lub aktywnego lustra
+prądowego), a napięcia wejściowe \(v_{\text{in}+},v_{\text{in}-}\)
+podawane są na bramki.
+
+\textbf{Zasada działania:} * Suma prądów obu gałęzi jest stała i
+wymuszona przez źródło ogonowe: \(I_{D1}+I_{D2}=I_{SS}\). *
+\textbf{Pobudzenie różnicowe}
+(\(v_{id}=v_{\text{in}+}-v_{\text{in}-}\)): dla małych sygnałów prąd w
+jednej gałęzi rośnie o \(\Delta i=g_m v_{id}/2\), a w drugiej maleje o
+\(\Delta i\). Węzeł wspólnych źródeł pozostaje na stałym potencjale
+(\emph{wirtualna masa}). Różnicowe wzmocnienie napięciowe wynosi:
+\[A_d=\frac{v_{\text{out}1}-v_{\text{out}2}}{v_{id}}=g_m(R_D\parallel r_o)\]
+* \textbf{Pobudzenie wspólne}
+(\(v_{ic}=(v_{\text{in}+}+v_{\text{in}-})/2\)): oba tranzystory chcą
+zmienić prąd w tę samą stronę, czemu przeciwdziała duża rezystancja
+wyjściowa \(R_{SS}\) źródła prądowego. W idealnym przypadku prądy się
+nie zmieniają i \(A_{cm}\approx 0\) (dla wyjścia różnicowego), a dla
+wyjścia niesymetrycznego: \[A_{cm}\approx\frac{-R_D}{2R_{SS}}\] *
+\textbf{Kluczowy parametr -- CMRR} (\emph{Common-Mode Rejection Ratio}):
+zdolność tłumienia zakłóceń wspólnych (np. przydźwięku
+\(50\text{ Hz}\)):
+\[\text{CMRR}=20\log_{10}\left|\frac{A_d}{A_{cm}}\right|\]
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{21. Stopnie wzmacniające jedno-tranzystorowe (WE, WD, WK,
+WZ) -- właściwości, zastosowania, podobieństwa,
+różnice}\label{stopnie-wzmacniajux105ce-jedno-tranzystorowe-we-wd-wk-wz-wux142aux15bciwoux15bci-zastosowania-podobieux144stwa-ruxf3ux17cnice}
+
+\emph{(Zestawienie obejmuje cztery konfiguracje z treści pytania;
+odpowiednio WE odpowiada WŹ, WK odpowiada WD; trzecią komplementarną
+rodziną jest WB/WB.)}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Parametr / cecha
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+WE (wspólny emiter, BJT)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+WZ (wspólne źródło, MOS)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+WK (wspólny kolektor / wtórnik emiterowy)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+WD (wspólny dren / wtórnik źródłowy)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Wzmocnienie napięciowe \(A_v\)} & Duże (\(\approx -g_m R_C\)) &
+Duże (\(\approx -g_m R_D\)) & \(\approx 1\) (nieznacznie \(<1\)) &
+\(\approx 1\) (nieznacznie \(<1\)) \\
+\textbf{Wzmocnienie prądowe \(A_i\)} & Duże (\(\approx\beta\)) & Bardzo
+duże (\(\to\infty\) dla DC) & Duże (\(\approx\beta+1\)) & Bardzo duże
+(\(\to\infty\)) \\
+\textbf{Odwrócenie fazy} & Tak (\(180^\circ\)) & Tak (\(180^\circ\)) &
+Nie (\(0^\circ\)) & Nie (\(0^\circ\)) \\
+\textbf{Rezystancja wejściowa \(R_{\text{in}}\)} & Średnia (\(r_\pi\)) &
+Bardzo duża (\(\to\infty\)) & Duża (\(\approx\beta R_E\)) & Bardzo duża
+(\(\to\infty\)) \\
+\textbf{Rezystancja wyjściowa \(R_{\text{out}}\)} & Średnia/duża
+(\(R_C\parallel r_o\)) & Średnia/duża (\(R_D\parallel r_o\)) & Mała
+(\(\approx 1/g_m\)) & Mała (\(\approx 1/g_m\)) \\
+\textbf{Główne zastosowania} & Podstawowy stopień wzmacniający napięcie
+& Podstawowy stopień wzmacniający napięcie (w CMOS) & Bufor prądowy,
+stopień wyjściowy, dopasowanie impedancji & Bufor napięciowy, przesuwnik
+poziomu, stopień wyjściowy \\
+\end{longtable}
+}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Podobieństwa:} pary (WE i WZ) pełnią rolę inwertujących
+  wzmacniaczy napięciowych (z ograniczeniem pasma przez efekt Millera
+  pojemności \(C_{bc}/C_{gd}\)); pary (WK i WD) to wtórniki napięciowe
+  (brak efektu Millera, szerokie pasmo, obniżenie \(R_{\text{out}}\)).
+\item
+  \textbf{Różnice:} układy MOS (WZ, WD) oferują niemal nieskończoną
+  \(R_{\text{in}}\) kosztem mniejszej transkonduktancji \(g_m\)
+  (niższego wzmocnienia przy tym samym prądzie) niż układy BJT (WE, WK).
+  \emph{(Dla pełności: układy o wspólnej bazie WB / wspólnej bramce WB
+  mają małą \(R_{\text{in}}\), dużą \(R_{\text{out}}\), brak efektu
+  Millera i \(A_i\approx 1\), dzięki czemu stosuje się je w stopniach
+  w.cz. i kaskodach).}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{22. Budowa i zasada działania podstawowych układów
+przerzutników}\label{budowa-i-zasada-dziaux142ania-podstawowych-ukux142aduxf3w-przerzutnikuxf3w}
+
+Przerzutnik to podstawowy element pamiętający 1 bit informacji (układ
+bistabilny):
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Przerzutnik RS (asynchroniczny):} budowany z dwóch krzyżowo
+  sprzężonych bramek NOR (wejścia aktywne stanem wysokim) lub NAND
+  (aktywne stanem niskim). Wejście \(S\) (\emph{Set}) ustawia \(Q=1\),
+  \(R\) (\emph{Reset}) zeruje \(Q=0\). Dla \(S=R=0\) (wersja NOR)
+  pamięta poprzedni stan; stan \(S=R=1\) jest \textbf{zabroniony}
+  (wymusza \(Q=\bar{Q}=0\) i powoduje nieokreślony stan po jednoczesnym
+  zwolnieniu).
+\item
+  \textbf{Przerzutnik D (Data/Delay):} eliminuje stan zabroniony (np.
+  \(S=D, R=\bar{D}\)). Wersja wyzwalana zboczem zegara
+  (\emph{edge-triggered}, np. architektura \textbf{Master--Slave} z
+  dwóch zatrzasków D taktowanych przeciwnymi poziomami CLK) przepisuje
+  wartość wejścia \(D\) na wyjście \(Q\) wyłącznie w chwili
+  narastającego (lub opadającego) zbocza zegara. Stosowany w rejestrach
+  i potokach obliczeniowych.
+\item
+  \textbf{Przerzutnik JK:} rozwinięcie RS wyzwalane zegarem, które
+  likwiduje stan zabroniony. Dla \(J=0,K=0\) pamięta stan; \(J=1,K=0\)
+  ustawia \(1\); \(J=0,K=1\) zeruje \(0\); dla \(J=1,K=1\) zmienia stan
+  na przeciwny (\textbf{toggle}: \(Q_{n+1}=\bar{Q}_n\)).
+\item
+  \textbf{Przerzutnik T (Toggle):} powstaje np. z przerzutnika JK po
+  zwarciu wejść \(J=K=T\) (lub D z pętlą \(D=Q\oplus T\)). Dla \(T=1\)
+  każde zbocze zegara przełącza wyjście -- stanowi podstawę
+  \textbf{liczników binarnych i dzielników częstotliwości przez 2}.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{23. Zasada działania pętli fazowej (PLL) oraz jej
+właściwości}\label{zasada-dziaux142ania-pux119tli-fazowej-pll-oraz-jej-wux142aux15bciwoux15bci}
+
+\textbf{Pętla fazowa PLL (Phase-Locked Loop)} to zamknięty układ
+regulacji automatycznej synchronizujący fazę i częstotliwość sygnału
+wyjściowego z sygnałem odniesienia.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Bloki składowe:}
+
+  \begin{enumerate}
+  \def\labelenumi{\arabic{enumi}.}
+  \tightlist
+  \item
+    \textbf{Detektor fazy (PD / PFD):} porównuje fazę (i częstotliwość w
+    PFD) sygnału wejściowego \(f_{\text{ref}}\) oraz sygnału sprzężenia
+    zwrotnego \(f_{\text{fb}}\), generując sygnał błędu proporcjonalny
+    do różnicy faz \(\Delta\varphi\).
+  \item
+    \textbf{Filtr dolnoprzepustowy pętli (LPF, czasem z pompą ładunkową
+    CP):} usuwa składowe w.cz. i szumy z wyjścia detektora, wygładzając
+    napięcie sterujące \(V_{\text{ctrl}}\) oraz kształtując dynamikę i
+    stabilność pętli.
+  \item
+    \textbf{Oscylator sterowany napięciem (VCO):} generuje sygnał
+    wyjściowy, którego częstotliwość zależy od \(V_{\text{ctrl}}\).
+  \item
+    \textbf{Opcjonalny dzielnik częstotliwości (\(/N\))} w torze
+    sprzężenia zwrotnego (synteza częstotliwości: w stanie
+    synchronizacji \(f_{\text{out}}=N\cdot f_{\text{ref}}\)).
+  \end{enumerate}
+\item
+  \textbf{Zasada działania i stany pracy:} w stanie synchronizacji
+  (\emph{locked}) pętla wymusza zerową różnicę częstotliwości i stałą
+  (lub zerową w PFD) różnicę faz między sygnałem wejściowym a sygnałem
+  sprzężenia. Gdy częstotliwość wejściowa ulegnie zmianie, zmienia się
+  napięcie błędu z PD, korygując częstotliwość VCO w kierunku zaniku
+  błędu.
+\item
+  \textbf{Główne właściwości/parametry:} zakres trzymania
+  (\emph{hold/lock range} -- maksymalna odstrojenie, przy którym PLL
+  utrzyma synchronizację), zakres chwytania (\emph{capture/pull-in
+  range} -- węższy zakres, z którego niezsynchronizowana pętla potrafi
+  się zablokować), czas ustalania, tłumienie \emph{jittera} / szumu
+  fazowego (pętla przepuszcza szum fazowy z referencji w paśmie pętli, a
+  tłumi szum VCO).
+\item
+  \textbf{Zastosowania:} syntezatory częstotliwości (RF, zegary w
+  CPU/MCU), demodulacja FM, odzyskiwanie zegara z danych (CDR).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{24. Budowa i zasada działania generatorów opartych na
+niestabilności, w tym generatorów
+kwarcowych}\label{budowa-i-zasada-dziaux142ania-generatoruxf3w-opartych-na-niestabilnoux15bci-w-tym-generatoruxf3w-kwarcowych}
+
+\textbf{Generatory sinusoidalne} działają na zasadzie niestabilności
+pętli dodatniego sprzężenia zwrotnego. Do podtrzymania drgań o stałej
+amplitudzie wymagane jest spełnienie \textbf{warunku Barkhausena} (dla
+częstotliwości oscylacji \(f_0\)):
+
+\[|A(j\omega_0)\beta(j\omega_0)|=1\quad\text{oraz}\quad\arg[A(j\omega_0)\beta(j\omega_0)]=2\pi n,\;n\in\mathbb{Z}\]
+
+\emph{(Dla pewnego startu oscylacji z szumów na początku musi zachodzić
+\(|A\beta|>1\), a następnie amplituda stabilizowana jest nieliniowością
+wzmacniacza lub układem AGC).}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Generatory RC (małe i średnie częstotliwości):} np.
+  \emph{mostek Wiena} (nieodwracający wzmacniacz + dzielnik
+  szeregowo-równoległy RC, \(f_0=\frac{1}{2\pi RC}\), wymóg wzmocnienia
+  \(A=3\)) lub \emph{z przesuwnikiem fazy} (3 ogniwa RC dające
+  \(180^\circ\) + wzmacniacz odwracający).
+\item
+  \textbf{Generatory LC (wielkie częstotliwości):} wykorzystują rezonans
+  równoległy obwodu LC (np. \emph{Colpittsa} -- dzielnik pojemnościowy,
+  \emph{Hartleya} -- dzielnik indukcyjny).
+\item
+  \textbf{Generatory kwarcowe:} zamiast klasycznego obwodu LC stosują
+  \textbf{rezonator piezoelektryczny z kryształu kwarcu}
+  (\(\text{SiO}_2\)). Elektryczny model zastępczy to szeregowa gałąź
+  mechaniczna (\(L_m,C_m,R_m\)) połączona równolegle z pojemnością
+  elektrod \(C_0\). Charakteryzuje się gigantyczną dobrocią
+  (\(Q\sim 10^4\text{–}10^6\)), co daje nadzwyczajną stabilność
+  częstotliwości (rzędu ppm). Między częstotliwością rezonansu
+  szeregowego \(f_s\) a równoległego \(f_p\) (\(f_p>f_s\), bardzo blisko
+  siebie) kryształ zachowuje się jak indukcyjność. Najczęstszą topologią
+  cyfrową jest \textbf{generator Pierce'a} (inwerter CMOS + rezystor
+  polaryzujący + kwarc + dwa kondensatory obciążające
+  \(C_{L1},C_{L2}\)).
+\end{itemize}
+
+\emph{(Osobną grupę stanowią \textbf{generatory relaksacyjne}, np.
+multiwibratory astabilne na przerzutniku Schmitta lub NE555, generujące
+przebiegi prostokątne/trójkątne poprzez cykliczne ładowanie i
+rozładowywanie kondensatora między progami przełączania).}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{25. Metody otrzymywania światła białego w źródłach
+LED}\label{metody-otrzymywania-ux15bwiatux142a-biaux142ego-w-ux17aruxf3dux142ach-led}
+
+Półprzewodnikowe struktury LED emitują światło wąskopasmowe
+(monochromatyczne), dlatego uzyskanie wrażenia światła białego wymaga
+mieszania barw:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Dioda niebieska + luminofor konwertujący (pc-LED,
+  najpopularniejsza metoda):} chip z heterozłącza InGaN emituje światło
+  niebieskie (\(\sim 450\text{ nm}\)). Część tego światła pobudza
+  warstwę żółtego luminoforu (zwykle \(\text{YAG:Ce}\)), który emituje
+  szerokie pasmo żółto-zielono-czerwone. Połączenie transmisji
+  niebieskiej i emisji z luminoforu daje światło białe. \emph{Zalety:}
+  wysoka sprawność energetyczna, prostota sterowania, niski koszt.
+  \emph{Wady:} trudniejsza dynamika zmiany temperatury barwowej, gorsze
+  oddawanie barwy czerwonej (dla wysokiego CRI dodaje się czerwony
+  luminofor).
+\item
+  \textbf{Dioda UV/bliski UV + mieszanina luminoforów RGB:} dioda
+  wzbudza trzy luminofory (czerwony, zielony, niebieski). Zapewnia
+  bardzo wysoki współczynnik oddawania barw (CRI \(>95\)), ale niższą
+  sprawność (straty Stokesa podczas konwersji z UV).
+\item
+  \textbf{Metoda wielostrukturowa (RGB LED):} połączenie trzech (lub
+  czterech: RGBW) niezależnych struktur LED w jednej obudowie i optyczne
+  mieszanie ich światła. \emph{Zalety:} dynamiczne sterowanie barwą i
+  temperaturą barwową, wysoka teoretyczna sprawność (brak strat
+  luminofora). \emph{Wady:} wyższy koszt, złożona elektronika sterująca
+  (różne napięcia przewodzenia i różne tempo degradacji/dryftu
+  termicznego poszczególnych kolorów).
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{26. Twierdzenia o źródłach zastępczych (Thévenina i
+Nortona)}\label{twierdzenia-o-ux17aruxf3dux142ach-zastux119pczych-thuxe9venina-i-nortona}
+
+Dotyczą każdego liniowego, stacjonarnego obwodu aktywnego (dwójnika)
+widzianego z pary zacisków A--B:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Twierdzenie Thévenina:} dowolny liniowy obwód dwuzaciskowy
+  można zastąpić szeregowym połączeniem idealnego źródła napięciowego
+  \(E_{\text{th}}\) oraz impedancji (rezystancji) zastępczej
+  \(Z_{\text{th}}\):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(E_{\text{th}}=U_{\text{AB(0)}}\) -- napięcie stanu jałowego (przy
+    rozwartych zaciskach A--B),
+  \item
+    \(Z_{\text{th}}\) -- impedancja widziana od zacisków A--B po
+    wygaszeniu wszystkich źródeł niezależnych (źródła napięcia zwieramy,
+    źródła prądu rozwieramy; w obecności źródeł sterowanych wyznacza się
+    \(Z_{\text{th}}=U_{\text{AB(0)}}/I_{\text{zw}}\) lub stosuje źródło
+    testowe).
+  \end{itemize}
+\item
+  \textbf{Twierdzenie Nortona:} dualny odpowiednik -- obwód zastępuje
+  się równoległym połączeniem idealnego źródła prądowego \(I_N\) oraz
+  impedancji \(Z_N\) (admitancji \(Y_N=1/Z_N\)):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(I_N=I_{\text{zw}}\) -- prąd zwarcia zacisków A--B,
+  \item
+    \(Z_N=Z_{\text{th}}\).
+  \end{itemize}
+\end{itemize}
+
+\textbf{Zależności równoważności:}
+\[E_{\text{th}}=I_N Z_{\text{th}},\qquad I_N=\frac{E_{\text{th}}}{Z_{\text{th}}},\qquad Z_N=Z_{\text{th}}\]
+
+Twierdzenia znacznie upraszczają analizę wpływu zmiennego obciążenia
+\(Z_L\) na wybrany fragment rozbudowanego obwodu.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{27. Porównanie laserów półprzewodnikowych i laserów innych
+ciał
+stałych}\label{poruxf3wnanie-laseruxf3w-puxf3ux142przewodnikowych-i-laseruxf3w-innych-ciaux142-staux142ych}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Cecha
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Lasery półprzewodnikowe (diody laserowe LD)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Lasery na innych ciałach stałych (np. Nd:YAG, Ti:Szafir)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Ośrodek czynny} & Złącze p-n / studnie kwantowe (GaAs, InGaAs,
+GaN, InP) & Kryształy lub szkła domieszkowane jonami ziem
+rzadkich/metali przejściowych
+(\(\text{Nd}^{3+},\text{Yb}^{3+},\text{Ti}^{3+}\)) \\
+\textbf{Metoda pompowania} & Bezpośrednio prądem elektrycznym &
+Optycznie (lampą błyskową lub diodami laserowymi -- DPSSL) \\
+\textbf{Sprawność energetyczna} & Bardzo wysoka (\(30\text{–}70\%\)) &
+Niska przy lampach (\(<3\%\)), wyższa w DPSSL (\(15\text{–}30\%\)) \\
+\textbf{Rozmiary} & Mikroskopijne (ułamki mm, integracja w PIC) &
+Większe (cm--m) \\
+\textbf{Jakość wiązki} & Często eliptyczna, silnie rozbieżna,
+astygmatyczna (wymaga kolimacji) & Bardzo wysoka (bliska dyfrakcyjnej,
+\(M^2\approx 1\), mała rozbieżność) \\
+\textbf{Szerokość linii / impulsy} & Szersza linia (MHz--GHz), łatwa
+szybka modulacja prądowa (Gbps) & Wąska linia (kHz), gigantyczne moce
+szczytowe w impulsach (Q-switching, mode-locking -- fs) \\
+\textbf{Zastosowania} & Telekomunikacja optyczna, skanery, pompowanie
+innych laserów & Obróbka materiałów (cięcie, spawanie), medycyna,
+spektroskopia, badania naukowe \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{28. Detektory optyczne: klasyfikacja, konstrukcje,
+parametry}\label{detektory-optyczne-klasyfikacja-konstrukcje-parametry}
+
+Detektory przetwarzają energię promieniowania optycznego na sygnał
+elektryczny.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Klasyfikacja i konstrukcje:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Detektory fotonowe (kwantowe):} pochłanianie fotonu generuje
+    parę elektron--dziura lub fotoelektron (szybkie, selektywne
+    widmowo):
+
+    \begin{itemize}
+    \tightlist
+    \item
+      \emph{fotorezystory} (zmiana rezystancji, np. CdS, PbS),
+    \item
+      \emph{fotodiody PN i PIN} (złącze z szeroką warstwą samoistną
+      \emph{i} obniża pojemność i zwiększa szerokość obszaru absorpcji
+      -- bardzo szybkie),
+    \item
+      \emph{fotodiody lawinowe (APD)} -- wysokie napięcie wsteczne
+      wywołuje powielanie lawinowe nośników (wewnętrzne wzmocnienie
+      prądowe),
+    \item
+      \emph{fototranzystory}, fotopowielacze (PMT), detektory SPAD/SiPM
+      (praca w trybie Geigera -- pojedyncze fotony).
+    \end{itemize}
+  \item
+    \textbf{Detektory termiczne:} pochłanianie promieniowania ogrzewa
+    materiał, zmieniając jego właściwość elektryczną (wolne, ale płaska
+    odpowiedź w bardzo szerokim paśmie IR/THz): \emph{bolometry} (zmiana
+    rezystancji), \emph{termopary/stosy termoelektryczne},
+    \emph{detektory piroelektryczne} (zmiana polaryzacji spontanicznej).
+  \end{itemize}
+\item
+  \textbf{Główne parametry:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Czułość widmowa (responsivity) \(R\text{ [A/W]}\):}
+    \(R=\frac{I_{\text{ph}}}{P_{\text{opt}}}=\eta\frac{q\lambda}{hc}\),
+  \item
+    \textbf{Zewnętrzna sprawność kwantowa \(\eta\):} stosunek liczby
+    zebranych nośników do liczby padających fotonów,
+  \item
+    \textbf{Prąd ciemny \(I_d\):} prąd płynący bez oświetlenia (główne
+    źródło szumu śrutowego),
+  \item
+    \textbf{Moc równoważna szumom (NEP):} minimalna moc optyczna dająca
+    stosunek \(\text{SNR}=1\) w paśmie \(1\text{ Hz}\),
+  \item
+    \textbf{Wykrywalność znormalizowana \(D^*\):}
+    \(D^*=\frac{\sqrt{A\Delta f}}{\text{NEP}}\),
+  \item
+    \textbf{Czas narastania / pasmo przenoszenia} (ograniczone czasem
+    przelotu nośników i stałą \(RC\)).
+  \end{itemize}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{29. Ogniwa fotowoltaiczne: materiały, konstrukcje i
+parametry}\label{ogniwa-fotowoltaiczne-materiaux142y-konstrukcje-i-parametry}
+
+Ogniwo przekształca energię promieniowania słonecznego w energię
+elektryczną na bazie \textbf{zjawiska fotowoltaicznego} (separacja
+generowanych optycznie par elektron--dziura przez pole elektryczne
+złącza p-n).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Materiały:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{krzem krystaliczny (c-Si):} monokrystaliczny (wyższa sprawność
+    \(\sim 22\text{–}26\%\), droższy) i polikrystaliczny (niższy koszt),
+  \item
+    \emph{cienkowarstwowe:} krzem amorficzny (a-Si), tellurek kadmu
+    (CdTe), CIGS,
+  \item
+    \emph{półprzewodniki III--V (np. GaAs, wielozłączowe tandemowe):}
+    najwyższe sprawności (\(>35\text{–}47\%\) pod koncentracją),
+    zastosowania kosmiczne,
+  \item
+    \emph{nowej generacji:} perowskity (często w tandemach z krzemem),
+    ogniwa organiczne (OPV), barwnikowe (DSSC).
+  \end{itemize}
+\item
+  \textbf{Konstrukcja:} podłoże domieszkowane (np. typ p), płytka
+  warstwa emitera (typ n), warstwa antyrefleksyjna (np.
+  \(\text{Si}_3\text{N}_4\)) ograniczająca odbicia, przednie kontakty
+  palczaste (\emph{fingers} i \emph{busbars} minimalizujące zacienianie)
+  oraz tylny kontakt (w nowoczesnych konstrukcjach np. \textbf{PERC} --
+  pasywacja tylnej powierzchni, \textbf{TOPCon}, \textbf{HJT} --
+  heterozłącze z a-Si, \textbf{IBC} -- wszystkie kontakty z tyłu).
+\item
+  \textbf{Główne parametry} (określane w warunkach STC:
+  \(1000\text{ W/m}^2\), \(25^\circ\text{C}\), AM1.5):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    napięcie obwodu otwartego \(V_{OC}\),
+  \item
+    prąd zwarcia \(I_{SC}\) (lub gęstość \(J_{SC}\)),
+  \item
+    punkt mocy maksymalnej \((V_{MPP},I_{MPP})\) oraz
+    \(P_{MPP}=V_{MPP}I_{MPP}\),
+  \item
+    \textbf{współczynnik wypełnienia (Fill Factor):}
+    \(FF=\frac{V_{MPP}I_{MPP}}{V_{OC}I_{SC}}\),
+  \item
+    \textbf{sprawność konwersji:}
+    \(\eta=\frac{P_{MPP}}{P_{\text{pad}}}=\frac{V_{OC}I_{SC}\cdot FF}{G\cdot A}\).
+  \end{itemize}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{30. Interpretacja fizyczna określenia funkcja
+falowa}\label{interpretacja-fizyczna-okreux15blenia-funkcja-falowa}
+
+\textbf{Funkcja falowa} \(\psi(\mathbf{r},t)\) to zespolone rozwiązanie
+równania Schrödingera zawierające kompletną informację kwantową o stanie
+układu (cząstki). Sama funkcja falowa nie jest bezpośrednio mierzalną
+wielkością fizyczną -- jej sens określa \textbf{statystyczna
+interpretacja Borna}:
+
+\begin{itemize}
+\tightlist
+\item
+  Kwadrat modułu funkcji falowej
+  \(|\psi(\mathbf{r},t)|^2=\psi^*(\mathbf{r},t)\psi(\mathbf{r},t)\)
+  oznacza \textbf{gęstość prawdopodobieństwa} znalezienia cząstki w
+  punkcie \(\mathbf{r}\) w chwili \(t\). Prawdopodobieństwo znalezienia
+  jej w nieskończenie małej objętości \(dV\) wynosi
+  \(dP=|\psi(\mathbf{r},t)|^2dV\).
+\item
+  \textbf{Warunek normalizacji:} całkowite prawdopodobieństwo
+  znalezienia cząstki gdziekolwiek w przestrzeni musi wynosić \(1\):
+  \[\int_{-\infty}^{\infty}|\psi(\mathbf{r},t)|^2\,dV=1\]
+\item
+  \textbf{Warunki regularności:} aby \(\psi\) miała sens fizyczny, musi
+  być ciągła, jednoznaczna, ograniczona (skończona) oraz (dla
+  skończonego potencjału) posiadać ciągłą pierwszą pochodną.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{31. Dualizm falowo-korpuskularny. Przykładowe
+zjawisko}\label{dualizm-falowo-korpuskularny.-przykux142adowe-zjawisko}
+
+\textbf{Dualizm falowo-korpuskularny} to fundamentalna własność materii
+i promieniowania polegająca na tym, że w zależności od warunków
+eksperymentu wykazują one cechy zarówno falowe (interferencja,
+dyfrakcja), jak i korpuskularne (zderzenia, zlokalizowany przekaz
+energii i pędu).
+
+\begin{itemize}
+\tightlist
+\item
+  Dla światła (fotonów): \(E=h\nu=\frac{hc}{\lambda}\),
+  \(p=\frac{h}{\lambda}\).
+\item
+  Hipoteza de Broglie'a dla cząstek materialnych o pędzie \(p\):
+  \(\lambda=\frac{h}{p}=\frac{h}{mv}\).
+\end{itemize}
+
+\textbf{Przykładowe zjawiska:} * \textbf{Zjawisko fotoelektryczne
+zewnętrzne} (dowód korpuskularnej natury światła): energia kinetyczna
+wybitych elektronów zależy wyłącznie od częstotliwości światła \(\nu\),
+a nie od jego natężenia (istnieje częstotliwość graniczna
+\(\nu_0=W/h\)). Natężenie decyduje tylko o liczbie wybitych elektronów:
+\(h\nu=W+E_{k,\max}\). * \textbf{Doświadczenie Davissona--Germera}
+(dowód falowej natury elektronów): wiązka elektronów padająca na
+monokryształ niklu tworzy wyraźne maksima dyfrakcyjne zgodnie z
+warunkiem Bragga dla długości fali de Broglie'a odpowiadającej pędowi
+elektronów.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{32. Zależność przewodności półprzewodnika domieszkowanego od
+temperatury}\label{zaleux17cnoux15bux107-przewodnoux15bci-puxf3ux142przewodnika-domieszkowanego-od-temperatury}
+
+Przewodność elektryczna półprzewodnika (np. typu n) opisana jest wzorem:
+
+\[\sigma=q(n\mu_n+p\mu_p)\]
+
+Zależy zarówno od koncentracji nośników (\(n,p\)), jak i ich ruchliwości
+(\(\mu_n,\mu_p\)). W funkcji temperatury (typowo rysowane jako
+\(\ln\sigma\) od \(1/T\)) wyróżnia się \textbf{trzy obszary}:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Zakres niskich temperatur (zamrażania / jonizacji domieszek):}
+  energia termiczna \(kT\) jest porównywalna z energią jonizacji
+  domieszek \(E_d\). Wzrost \(T\) powoduje stopniową jonizację atomów
+  domieszkowych -- koncentracja \(n\) i przewodność \(\sigma\)
+  \textbf{szybko rosną}.
+\item
+  \textbf{Zakres średnich temperatur (wyczerpania / nasycenia
+  domieszek):} praktycznie wszystkie domieszki są zjonizowane, a
+  generacja samoistna jest jeszcze znikoma, więc
+  \(n\approx N_D=\text{const}\) (obszar normalnej pracy przyrządów).
+  Wzrost \(T\) nasila rozpraszanie nośników na drganiach sieci
+  (fononach), przez co ruchliwość maleje (\(\mu\propto T^{-3/2}\)), a
+  przewodność \(\sigma\) \textbf{łagodnie spada}.
+\item
+  \textbf{Zakres wysokich temperatur (przewodnictwa samoistnego):}
+  gwałtownie rośnie koncentracja samoistna
+  \(n_i(T)\propto T^{3/2}\exp\left(-\frac{E_g}{2kT}\right)\). Gdy
+  \(n_i\gg N_D\), półprzewodnik traci właściwości domieszkowe, a
+  przewodność \(\sigma\) \textbf{wykładniczo rośnie} (co grozi
+  zniszczeniem termicznym przyrządu).
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{33. Model pasmowy kontaktu dwóch ciał stałych przy zerowym
+napięciu zewnętrznym oraz napięcie
+kontaktowe}\label{model-pasmowy-kontaktu-dwuxf3ch-ciaux142-staux142ych-przy-zerowym-napiux119ciu-zewnux119trznym-oraz-napiux119cie-kontaktowe}
+
+W stanie równowagi termodynamicznej (przy \(V=0\), bez przepływu prądu)
+\textbf{poziom Fermiego (\(E_F\)) musi być stały w całym układzie}
+(wyrównuje się dzięki początkowemu przepływowi nośników między
+materiałami o różnych pracach wyjścia \(\Phi\)).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Kontakt metal--metal:} dwa metale o pracach wyjścia
+  \(\Phi_1,\Phi_2\) (np. \(\Phi_1<\Phi_2\)). Elektrony przepływają z
+  metalu 1 do 2, aż \(E_{F1}=E_{F2}\). Na granicy tworzy się cienka
+  warstwa dipolowa ładunku powierzchniowego, a poziomy próżni ulegają
+  przesunięciu o różnicę prac wyjścia.
+\item
+  \textbf{Kontakt metal--półprzewodnik:} po wyrównaniu \(E_F\) w
+  półprzewodniku tworzy się warstwa ładunku przestrzennego powodująca
+  zakrzywienie pasm \(E_C,E_V\). Dla półprzewodnika typu n:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    jeśli \(\Phi_M>\Phi_S\) -- powstaje \textbf{bariera Schottky'ego}
+    (kontakt prostujący, warstwa zubożona) o wysokości
+    \(\Phi_B=\Phi_M-\chi_S\),
+  \item
+    jeśli \(\Phi_M<\Phi_S\) -- powstaje \textbf{kontakt omowy} (warstwa
+    wzbogacona, brak bariery dla elektronów). \emph{(W praktyce istotny
+    wpływ mają także stany powierzchniowe / pinning poziomu Fermiego).}
+  \end{itemize}
+\item
+  \textbf{Kontakt półprzewodnik--półprzewodnik (złącze p-n):} wyrównanie
+  \(E_F\) wywołuje dyfuzję nośników większościowych i powstanie
+  zubożonej warstwy ładunku przestrzennego (nieruchome jony akceptorowe
+  po stronie p, donorowe po stronie n). Pasma \(E_C,E_V\) zakrzywiają
+  się płynnie o energię \(qV_{bi}\).
+\end{itemize}
+
+\textbf{Mechanizm powstawania i określenie napięcia kontaktowego
+(wbudowanego):} wynika bezpośrednio z różnicy początkowych położeń
+poziomów Fermiego (prac wyjścia) kontaktujących się ciał, która napędza
+początkowy przepływ ładunku i wytwarza przeciwstawne pole elektryczne
+równoważące dyfuzję: * dla metal--metal:
+\(V_k=\frac{\Phi_2-\Phi_1}{q}\), * dla złącza p-n:
+\[V_{bi}=\frac{kT}{q}\ln\left(\frac{N_A N_D}{n_i^2}\right)\]
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{34. Przykłady zjawisk i efektów kwantowo-mechanicznych w
+półprzewodnikowych przyrządach
+elektronicznych}\label{przykux142ady-zjawisk-i-efektuxf3w-kwantowo-mechanicznych-w-puxf3ux142przewodnikowych-przyrzux105dach-elektronicznych}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Tunelowanie kwantowe:} przechodzenie nośników przez barierę
+  potencjału wyższą od ich energii kinetycznej:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{dioda tunelowa Esakiego} i \emph{dioda rezonansowego
+    tunelowania RTD} (obszar ujemnej rezystancji dynamicznej),
+  \item
+    \emph{zjawisko Zenera} (tunelowanie międzypasmowe w silnie
+    domieszkowanych złączach p-n),
+  \item
+    programowanie/kasowanie komórek pamięci \emph{Flash / EEPROM}
+    (tunelowanie Fowlera--Nordheima przez tlenek bramki pływającej),
+  \item
+    niepożądany \emph{prąd upływu bramki} w ultracienkich tranzystorach
+    CMOS (wymusił wprowadzenie dielektryków high-k).
+  \end{itemize}
+\item
+  \textbf{Kwantyzacja energii w niskowymiarowych strukturach (studnie,
+  druty, kropki kwantowe):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{lasery ze studniami kwantowymi (QW) i kropkami kwantowymi
+    (QD)} -- niższy prąd progowy, przestrajalna długość fali emisji,
+  \item
+    \emph{tranzystory HEMT} -- dwuwymiarowy gaz elektronowy (2DEG) w
+    studni kwantowej na heterozłączu o ogromnej ruchliwości elektronów,
+  \item
+    \emph{niebieskie/zielone diody LED} z wielokrotnymi studniami
+    kwantowymi (MQW InGaN/GaN).
+  \end{itemize}
+\item
+  \textbf{Emisja spontaniczna i wymuszona} (dyskretne przejścia między
+  stanami kwantowymi w LED i laserach).
+\item
+  \textbf{Efekt tunelowania magnetorezystancyjnego (TMR)} -- pamięci
+  MRAM.
+\item
+  \textbf{Kwantowy efekt Halla} -- metrologiczny wzorzec rezystancji.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{35. Współczynnik wzmocnienia prądowego tranzystora
+bipolarnego}\label{wspuxf3ux142czynnik-wzmocnienia-prux105dowego-tranzystora-bipolarnego}
+
+\textbf{Definicje:} * Dla konfiguracji \textbf{WE} (wspólny emiter):
+współczynnik statyczny \(\beta_{\text{DC}}=h_{FE}=\frac{I_C}{I_B}\),
+dynamiczny (małosygnałowy)
+\(\beta=h_{fe}=\left.\frac{\partial I_C}{\partial I_B}\right|_{V_{CE}=\text{const}}\).
+* Dla konfiguracji \textbf{WB} (wspólna baza):
+\(\alpha=\frac{I_C}{I_E}\). * Zależność między nimi:
+\(\beta=\frac{\alpha}{1-\alpha}\) (ponieważ \(\alpha\) jest bardzo
+bliskie \(1\), np. \(0{,}99\), wartość \(\beta\approx 100\)).
+
+\textbf{Zależność od budowy tranzystora:}
+\(\alpha=\gamma\cdot\alpha_T\), gdzie: * \textbf{sprawność wstrzykiwania
+emitera \(\gamma\)} (zbliża się do 1, gdy emiter jest domieszkowany
+wielokrotnie silniej niż baza: \(N_E\gg N_B\)), * \textbf{współczynnik
+transportu przez bazę \(\alpha_T\)} (zbliża się do 1, gdy baza jest
+bardzo wąska w porównaniu do drogi dyfuzji nośników mniejszościowych:
+\(W_B\ll L_n\)).
+
+\textbf{Zależność od punktu pracy:} * \emph{Bardzo małe prądy \(I_C\):}
+spadek \(\beta\) z powodu dominacji prądu rekombinacji w warstwie
+zaporowej złącza E--B (rośnie udział niepożądanego prądu bazy). *
+\emph{Średnie prądy (obszar użyteczny):} \(\beta\) osiąga płaskie
+maksimum; dodatkowo lekko rośnie ze wzrostem \(V_{CE}\) wskutek
+\textbf{efektu Early'ego} (modulacja efektywnej szerokości bazy). *
+\emph{Bardzo duże prądy \(I_C\):} spadek \(\beta\) wskutek
+\textbf{efektu wysokich wstrzyknięć} (efekt Webstera -- koncentracja
+nośników mniejszościowych w bazie dorównuje \(N_B\)), stłoczenia prądu
+pod emiterem oraz efektu Kirka (rozszerzenie bazy). * \emph{Wzrost
+temperatury:} zazwyczaj zwiększa \(\beta\).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{36. Schematy zastępcze tranzystora bipolarnego dla
+pobudzenia
+małosygnałowego}\label{schematy-zastux119pcze-tranzystora-bipolarnego-dla-pobudzenia-maux142osygnaux142owego}
+
+Służą do liniowej analizy pracy tranzystora w ustalonym punkcie pracy
+(SPQ) dla małych sygnałów zmiennych (np. w obszarze aktywnym):
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Model hybrydowy \(\pi\) (Giacoletto):} najpopularniejszy w
+  analizie ręcznej i SPICE:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{wejściowy:} rezystancja rozpływowa bazy \(r_{bb'}\) (często
+    pomijana dla małych \(f\)) oraz dynamiczna rezystancja złącza E--B
+    \(r_\pi=\frac{\beta}{g_m}=\frac{V_T}{I_B}\), równolegle z
+    pojemnością dyfuzyjno-złączową \(C_\pi\) (dla wysokich \(f\)),
+  \item
+    \emph{sprzężenie zwrotne:} pojemność złącza C--B \(C_\mu\)
+    (odpowiadająca za efekt Millera),
+  \item
+    \emph{wyjściowy:} sterowane źródło prądowe \(g_m v_\pi\) (gdzie
+    \(g_m=\frac{I_C}{V_T}\), \(v_\pi=v_{b'e}\)) równolegle z rezystancją
+    wyjściową wynikającą z efektu Early'ego
+    \(r_o=\frac{V_A+V_{CE}}{I_C}\approx\frac{V_A}{I_C}\).
+  \end{itemize}
+\item
+  \textbf{Model T (małosygnałowy):} wygodny dla układu WB i WE z
+  rezystorem emiterowym bez kondensatora bocznikującego; zawiera
+  rezystancję dynamiczną emitera
+  \(r_e=\frac{V_T}{I_E}=\frac{\alpha}{g_m}\) włączoną szeregowo w
+  emiterze oraz sterowane źródło prądowe \(\alpha i_e\) (lub
+  \(g_m v_{be}\)) między kolektorem a bazą.
+\item
+  \textbf{Model czwórnikowy w parametrach \(h\)} (głównie dla małych
+  częstotliwości w układzie WE): \(h_{11}=h_{ie}=r_\pi\),
+  \(h_{12}=h_{re}\) (wewnętrzne napięciowe sprzężenie zwrotne, zwykle
+  pomijane), \(h_{21}=h_{fe}=\beta\), \(h_{22}=h_{oe}=1/r_o\).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{37. Podstawowe parametry decydujące o charakterystyce
+prądowo-napięciowej tranzystora
+MOS}\label{podstawowe-parametry-decydujux105ce-o-charakterystyce-prux105dowo-napiux119ciowej-tranzystora-mos}
+
+W uproszczonym modelu Shichmana--Hodgesa (NMOS, kanał długi): * obszar
+liniowy (\(V_{DS}<V_{GS}-V_{th}\)):
+\(I_D=\mu_n C_{ox}\frac{W}{L}\left[(V_{GS}-V_{th})V_{DS}-\frac{V_{DS}^2}{2}\right]\)
+* obszar nasycenia (\(V_{DS}\ge V_{GS}-V_{th}\)):
+\(I_D=\frac{1}{2}\mu_n C_{ox}\frac{W}{L}(V_{GS}-V_{th})^2(1+\lambda V_{DS})\)
+
+\textbf{Główne parametry i wyznaczanie eksperymentalne:} *
+\textbf{Napięcie progowe \(V_{th}\):} minimalne \(V_{GS}\) tworzące
+kanał silnej inwersji. \emph{Wyznaczanie:} pomiar charakterystyki
+\(I_D(V_{GS})\) przy małym \(V_{DS}\) (ekstrapolacja stycznej w punkcie
+maksymalnej transkonduktancji \(g_m\) do przecięcia z osią \(V_{GS}\) i
+korekta o \(V_{DS}/2\)) albo w nasyceniu (ekstrapolacja wykresu
+\(\sqrt{I_D}\) względem \(V_{GS}\)). * \textbf{Parametr przewodności /
+transkonduktancji \(k_n'=\mu_n C_{ox}\) (lub
+\(\beta_n=k_n'\frac{W}{L}\)):} decyduje o wydajności prądowej.
+\emph{Wyznaczanie:} ze współczynnika nachylenia prostej \(I_D(V_{GS})\)
+w obszarze liniowym lub kwadratu nachylenia \(\sqrt{I_D}(V_{GS})\) w
+nasyceniu (przy znanych \(W/L\)). * \textbf{Współczynnik modulacji
+długości kanału \(\lambda\):} opisuje niezerowe nachylenie
+charakterystyk wyjściowych w nasyceniu
+(\(r_o\approx\frac{1}{\lambda I_D}\)). \emph{Wyznaczanie:} ekstrapolacja
+krzywych \(I_D(V_{DS})\) w nasyceniu do punktu przecięcia z osią
+\(V_{DS}\) w napięciu \(-V_A=-1/\lambda\). * \textbf{Współczynnik efektu
+podłoża \(\gamma\):} zmiana \(V_{th}\) przy niezerowym \(V_{SB}\).
+\emph{Wyznaczanie:} pomiar \(V_{th}\) dla różnych wartości \(V_{SB}\). *
+\textbf{Nachylenie podprogowe \(S\)} (\(\text{mV/dek}\)): określa
+stromość wyłączania tranzystora poniżej progu (granica termiczna w
+\(300\text{ K}\) to ok. \(60\text{ mV/dek}\)).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{38. Małosygnałowy schemat zastępczy tranzystora MOS dla
+średnich
+częstotliwości}\label{maux142osygnaux142owy-schemat-zastux119pczy-tranzystora-mos-dla-ux15brednich-czux119stotliwoux15bci}
+
+W zakresie \textbf{średnich częstotliwości} pomija się wszystkie
+pojemności pasożytnicze (międzyelektrodowe \(C_{gs},C_{gd},C_{ds}\)
+traktuje się jako rozwarcia) oraz kondensatory sprzęgające/blokujące w
+obwodzie zewnętrznym (jako zwarcia).
+
+W obszarze nasycenia schemat zastępczy tranzystora MOS składa się z: *
+\textbf{Obwodu wejściowego (bramka--źródło):} idealne rozwarcie
+(\(R_G\to\infty\), brak prądu bramki \(i_g=0\)). * \textbf{Obwodu
+wyjściowego (dren--źródło):} * sterowane napięciowo źródło prądowe
+\(g_m v_{gs}\), gdzie transkonduktancja:
+\[g_m=\left.\frac{\partial I_D}{\partial V_{GS}}\right|_{V_{DS}}=\frac{2I_D}{V_{GS}-V_{th}}=\sqrt{2\mu_n C_{ox}\frac{W}{L}I_D}\]
+* opcjonalnie drugie źródło prądowe \(g_{mb}v_{bs}\) uwzględniające
+efekt podłoża (gdy \(v_{bs}\neq 0\)), * równoległa rezystancja wyjściowa
+\(r_o\) (lub \(r_{ds}\)) wynikająca z modulacji długości kanału:
+\[r_o=\left(\frac{\partial I_D}{\partial V_{DS}}\right)^{-1}\approx\frac{1}{\lambda I_D}\]
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{39. Wpływ zmian temperatury na charakterystyki złącza
+p-n}\label{wpux142yw-zmian-temperatury-na-charakterystyki-zux142ux105cza-p-n}
+
+Prąd złącza opisuje równanie Shockleya:
+\(I=I_S(T)\left[\exp\left(\frac{qV}{nkT}\right)-1\right]\).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Prąd nasycenia / wsteczny \(I_S\):} rośnie bardzo szybko
+  (wykładniczo) ze wzrostem temperatury, ponieważ zależy od
+  \(n_i^2\propto T^3\exp\left(-\frac{E_g}{kT}\right)\). W praktyce dla
+  krzemu \textbf{\(I_S\) podwaja się co ok. \(7\text{–}10\text{ K}\)}
+  (wraz z nim rośnie prąd upływu w polaryzacji zaporowej).
+\item
+  \textbf{Kierunek przewodzenia:} przy stałym prądzie \(I_F\) napięcie
+  przewodzenia \(V_F\) \textbf{maleje niemal liniowo} ze wzrostem
+  temperatury (dla Si współczynnik wynosi ok.
+  \textbf{\(-2\text{ mV/K}\)}). Zjawisko to wykorzystuje się w układach
+  pomiaru temperatury i źródłach odniesienia \emph{bandgap}. (Przy
+  stałym napięciu \(V_F\) prąd rośnie).
+\item
+  \textbf{Napięcie przebicia:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{przebicie lawinowe} (dominuje powyżej \(\sim 6\text{ V}\)): ma
+    \textbf{dodatni} współczynnik temperaturowy (wzrost \(T\) skraca
+    drogę swobodną nośników przez rozpraszanie na fononach),
+  \item
+    \emph{przebicie Zenera (tunelowe)} (dominuje poniżej
+    \(\sim 5\text{ V}\)): ma \textbf{ujemny} współczynnik temperaturowy
+    (szerokość przerwy energetycznej \(E_g\) maleje ze wzrostem \(T\)).
+    Ok. \(5{,}1\text{–}5{,}6\text{ V}\) oba efekty niemal się znoszą
+    (diody referencyjne o minimalnym dryfcie).
+  \end{itemize}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{40. Napięcie progowe struktury
+MOS}\label{napiux119cie-progowe-struktury-mos}
+
+\textbf{Definicja:} napięcie bramka--źródło \(V_{th}\) (lub \(V_T\)),
+przy którym na powierzchni półprzewodnika pod tlenkiem bramkowym
+osiągany jest stan \textbf{silnej inwersji} (potencjał powierzchniowy
+\(\phi_s=2\phi_F\), gdzie \(\phi_F=\frac{kT}{q}\ln\frac{N_A}{n_i}\)),
+czyli koncentracja nośników mniejszościowych przy powierzchni zrównuje
+się z koncentracją domieszek w podłożu.
+
+\textbf{Zależność od parametrów materiałowo-konstrukcyjnych (dla NMOS):}
+
+\[V_{th}=V_{FB}+2\phi_F+\frac{\sqrt{2q\varepsilon_s N_A(2\phi_F+V_{SB})}}{C_{ox}}\]
+
+gdzie napięcie pasm płaskich \(V_{FB}=\phi_{MS}-\frac{Q_{ox}}{C_{ox}}\).
+Napięcie progowe zależy od: * różnicy prac wyjścia materiału bramki i
+podłoża \(\phi_{MS}\), * ładunku zgromadzonego w tlenku i na granicy
+\(\text{Si–SiO}_2\) (\(Q_{ox}\)), * koncentracji domieszek w podłożu
+\(N_A\) (sterowane fabrycznie implantacją jonów), * pojemności
+jednostkowej tlenku \(C_{ox}=\varepsilon_{ox}/t_{ox}\) (grubość
+\(t_{ox}\) i przenikalność dielektryka \(\varepsilon_{ox}\)), * napięcia
+źródło--podłoże \(V_{SB}\) (\textbf{efekt podłoża / \emph{body
+effect}}), * temperatury (zwykle maleje o ok.
+\(1\text{–}2\text{ mV/K}\)).
+
+\textbf{Znaczenie:} determinuje fundamentalny kompromis projektowy:
+\textbf{niskie \(V_{th}\)} daje większy prąd nasycenia \(I_D\) i szybsze
+przełączanie (pozwala też obniżyć zasilanie \(V_{DD}\)), ale drastycznie
+(wykładniczo) zwiększa prąd upływu podprogowego \(I_{\text{off}}\) w
+stanie wyłączenia. Stąd w nowoczesnych układach SoC stosuje się
+tranzystory multi-\(V_{th}\) (LVT na ścieżkach krytycznych, HVT do
+oszczędzania mocy statycznej).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{41. Budowa i zasada działania diod półprzewodnikowych,
+rodzaje, zastosowania,
+parametry}\label{budowa-i-zasada-dziaux142ania-diod-puxf3ux142przewodnikowych-rodzaje-zastosowania-parametry}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Budowa i zasada działania:} dwuelektrodowy element zawierający
+  najczęściej złącze p-n (lub złącze metal--półprzewodnik w diodzie
+  Schottky'ego). Przy polaryzacji w kierunku przewodzenia (anoda \(+\),
+  katoda \(-\)) bariera potencjału maleje i prąd rośnie wykładniczo; w
+  kierunku zaporowym bariera rośnie, warstwa zubożona się poszerza i
+  płynie jedynie znikomy prąd wsteczny \(I_R\) (do napięcia przebicia).
+\item
+  \textbf{Rodzaje i zastosowania:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{prostownicze} (prostowniki zasilaczy sieciowych),
+  \item
+    \emph{Schottky'ego} (małe
+    \(V_F\approx 0{,}2\text{–}0{,}4\text{ V}\), brak ładunku nośników
+    mniejszościowych -- ultraszybkie przełączanie, zasilacze impulsowe
+    SMPS),
+  \item
+    \emph{Zenera i TVS} (stabilizacja napięcia, ochrona przed
+    przepięciami),
+  \item
+    \emph{pojemnościowe (warikapy)} (zmienna pojemność złączowa
+    \(C_j(V_R)\) -- przestrajanie obwodów rezonansowych VCO),
+  \item
+    \emph{sygnałowe/impulsowe} (mała pojemność, detekcja, logika
+    diodowa),
+  \item
+    \emph{optoelektroniczne:} LED, diody laserowe, fotodiody,
+  \item
+    \emph{specjalne:} PIN (przełączniki/tłumiki w.cz.), tunelowe
+    (generatory mikrofalowe).
+  \end{itemize}
+\item
+  \textbf{Najważniejsze parametry:} maksymalny średni prąd przewodzenia
+  \(I_{F(\text{AV})}\), napięcie przewodzenia \(V_F\), maksymalne
+  powtarzalne napięcie wsteczne \(V_{RRM}\), prąd wsteczny \(I_R\), czas
+  odzyskiwania zdolności zaporowej \(t_{rr}\) (kluczowy w zasilaczach
+  impulsowych), pojemność złącza \(C_j\), napięcie Zenera \(V_Z\) i
+  dopuszczalna moc strat \(P_{\text{tot}}\).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{42. Budowa i zasada działania tranzystora bipolarnego
+(BJT)}\label{budowa-i-zasada-dziaux142ania-tranzystora-bipolarnego-bjt}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Budowa:} trójwarstwowa struktura półprzewodnikowa \textbf{NPN}
+  lub \textbf{PNP} z dwoma blisko położonymi złączami p-n (emiter--baza
+  E--B oraz baza--kolektor C--B). Emiter jest domieszkowany najsilniej,
+  baza jest bardzo cienka i słabo domieszkowana, kolektor ma dużą
+  powierzchnię i średnie/słabe domieszkowanie.
+\item
+  \textbf{Zasada działania (zakres aktywny normalny dla NPN):} złącze
+  E--B jest spolaryzowane w kierunku przewodzenia, a C--B w kierunku
+  zaporowym. Emiter wstrzykuje elektrony do cienkiej bazy, przez którą
+  dyfundują one (w większości bez rekombinacji) do złącza C--B, gdzie
+  silne pole elektryczne zagarnia je do kolektora
+  (\(I_C\approx\beta I_B\)).
+\item
+  \textbf{Charakterystyki wyjściowe (układ WE):} rodzina krzywych
+  \(I_C(V_{CE})\) dla stałych wartości \(I_B\):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{obszar odcięcia} (\(I_B\approx 0\), oba złącza zaporowo --
+    tranzystor wyłączony),
+  \item
+    \emph{obszar aktywny} (krzywe niemal płaskie, lekkie nachylenie od
+    efektu Early'ego -- praca wzmacniająca),
+  \item
+    \emph{obszar nasycenia} (małe
+    \(V_{CE}<V_{CE(\text{sat})}\approx 0{,}2\text{ V}\), oba złącza
+    przewodzą -- praca jako zamknięty klucz).
+  \end{itemize}
+\item
+  \textbf{Zastosowania:} wzmacniacze analogowe i RF (niski szum \(1/f\),
+  duże \(g_m\)), układy zasilania, źródła prądowe, przełączniki prądowe.
+\item
+  \textbf{Najważniejsze parametry:} wzmocnienie prądowe \(\beta\)
+  (\(h_{FE}\)), napięcie przebicia \(V_{CEO}\), maksymalny prąd
+  \(I_{C,\max}\), moc maksymalna \(P_{\text{tot}}\), napięcie nasycenia
+  \(V_{CE(\text{sat})}\), częstotliwość graniczna \(f_T\).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{43. Rodzaje, budowa i zasada działania tranzystorów
+polowych}\label{rodzaje-budowa-i-zasada-dziaux142ania-tranzystoruxf3w-polowych}
+
+W tranzystorach polowych (unipolarnych) przepływ prądu nośników
+większościowych (kanał n lub p) między źródłem (\(S\)) a drenem (\(D\))
+sterowany jest polem elektrycznym wywoływanym napięciem na bramce
+(\(G\)).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rodzaje:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{JFET:} bramką jest złącze p-n spolaryzowane zaporowo;
+    reguluje szerokość warstwy zubożonej ściskającej kanał (praca
+    wyłącznie zubożana).
+  \item
+    \textbf{MESFET:} bramka jako bariera Schottky'ego (głównie GaAs/GaN
+    do układów mikrofalowych i mocy).
+  \item
+    \textbf{MOSFET:} bramka odizolowana od kanału cienkim dielektrykiem
+    (\(\text{SiO}_2\) lub \emph{high-k}); występuje w wersji
+    \textbf{wzbogacanej} (\emph{enhancement}, brak kanału przy
+    \(V_{GS}=0\)) i \textbf{zubożanej} (\emph{depletion}, kanał istnieje
+    przy \(V_{GS}=0\)). Nowoczesne realizacje to struktury 3D
+    \textbf{FinFET} i \textbf{GAA} (\emph{Gate-All-Around}) oraz
+    tranzystory mocy \textbf{VDMOS/SJ-MOSFET} (Si, SiC).
+  \end{itemize}
+\item
+  \textbf{Przykładowe charakterystyki (NMOS wzbogacany):} dla małego
+  \(V_{DS}\) rezystancja kanału zależy od \(V_{GS}-V_{th}\) (obszar
+  liniowy); dla \(V_{DS}\ge V_{GS}-V_{th}\) następuje odcięcie kanału
+  przy drenie (\emph{pinch-off}) i prąd \(I_D\) nasyca się.
+\item
+  \textbf{Zastosowania:} cyfrowe układy scalone VLSI/CMOS, klucze
+  elektroniczne i przetwornice impulsowe (niskie straty przewodzenia i
+  łatwe sterowanie napięciowe), wzmacniacze małosygnałowe o ogromnej
+  \(R_{\text{in}}\), RF (GaN HEMT).
+\item
+  \textbf{Najważniejsze parametry:} \(V_{th}\) (lub
+  \(V_{GS(\text{off})}\) w JFET), \(I_{DSS}\), \(g_m\), rezystancja
+  kanału w stanie załączenia \(R_{DS(\text{on})}\), napięcie przebicia
+  \(V_{DSS}\), maksymalny prąd \(I_D\), ładunek bramki \(Q_g\).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{44. Uproszczony model obwodowy tranzystora MOS jako
+klucza}\label{uproszczony-model-obwodowy-tranzystora-mos-jako-klucza}
+
+W układach cyfrowych oraz energoelektronice tranzystor MOS pracuje w
+dwóch skrajnych stanach:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Stan otwarty (OFF, odcięcie: \(V_{GS}<V_{th}\)):} kanał nie
+  istnieje; modelowany jako rozwarcie lub bardzo duża rezystancja
+  \(R_{\text{off}}\to\infty\) (ewentualnie z równoległym małym źródłem
+  prądu upływu \(I_{\text{off}}\)).
+\item
+  \textbf{Stan zamknięty (ON, obszar liniowy/triodowy dla małego
+  \(V_{DS}\)):} kanał działa jak liniowy rezystor o małej wartości:
+  \[R_{\text{on}}=\frac{1}{\mu C_{ox}\frac{W}{L}(V_{GS}-V_{th})}\]
+  \emph{(W przeciwieństwie do BJT nie występuje stałe napięcie
+  progowe/offsetu kolektor--emiter).}
+\item
+  \textbf{Elementy dynamiczne (kluczowe w przełączaniu):} pojemności
+  pasożytnicze \(C_{gs},C_{gd},C_{ds}\) (w energoelektronice definiowane
+  przez \(C_{iss},C_{oss},C_{rss}\) i ładunek bramki \(Q_g\)). Czas
+  ładowania i rozładowywania tych pojemności ogranicza maksymalną
+  szybkość/częstotliwość kluczowania i generuje straty przełączania.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{45. Rodziny wyjściowych i przejściowych charakterystyk
+prądowo-napięciowych tranzystora
+MOS}\label{rodziny-wyjux15bciowych-i-przejux15bciowych-charakterystyk-prux105dowo-napiux119ciowych-tranzystora-mos}
+
+Dla tranzystora \textbf{NMOS typu wzbogacanego} (\(V_{th}>0\)):
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Charakterystyki wyjściowe \(I_D=f(V_{DS})\) przy
+  \(V_{GS}=\text{const}\):}
+
+  \begin{enumerate}
+  \def\labelenumi{\arabic{enumi}.}
+  \tightlist
+  \item
+    \textbf{Obszar odcięcia (\(V_{GS}<V_{th}\)):} kanał nie jest
+    uformowany, \(I_D\approx 0\) (płynie tylko znikomy prąd podprogowy).
+  \item
+    \textbf{Obszar liniowy / triodowy (\(V_{GS}\ge V_{th}\) oraz
+    \(V_{DS}<V_{GS}-V_{th}\)):} przy bardzo małych \(V_{DS}\) prąd
+    rośnie liniowo z \(V_{DS}\), następnie krzywa zagina się
+    parabolicznie wskutek zwężania kanału przy drenie. Tranzystor
+    zachowuje się jak sterowany rezystor.
+  \item
+    \textbf{Obszar nasycenia (\(V_{GS}\ge V_{th}\) oraz
+    \(V_{DS}\ge V_{GS}-V_{th}\)):} na końcu drenowym następuje
+    przewężenie (\emph{pinch-off}). Prąd przestaje silnie zależeć od
+    \(V_{DS}\) (krzywe stają się niemal poziome; lekkie narastanie
+    wynika z modulacji długości kanału -- współczynnik \(\lambda\)).
+    Miejsce przejścia między obszarem liniowym a nasycenia wyznacza
+    parabola \(I_D=\frac{1}{2}k_n'(W/L)V_{DS}^2\).
+  \end{enumerate}
+\item
+  \textbf{Charakterystyki przejściowe \(I_D=f(V_{GS})\) przy
+  \(V_{DS}=\text{const}\):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    dla \(V_{GS}<V_{th}\): \(I_D\approx 0\) (na skali logarytmicznej
+    widoczny liniowy spadek prądu podprogowego),
+  \item
+    dla \(V_{GS}\ge V_{th}\): przy stałym małym \(V_{DS}\) (obszar
+    liniowy) prąd rośnie liniowo z \(V_{GS}\); przy dużym \(V_{DS}\)
+    (obszar nasycenia) rośnie kwadratowo:
+    \(I_D\propto (V_{GS}-V_{th})^2\).
+  \end{itemize}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{46. Schemat elektryczny, zasada działania i charakterystyka
+przejściowa inwertera
+CMOS}\label{schemat-elektryczny-zasada-dziaux142ania-i-charakterystyka-przejux15bciowa-inwertera-cmos}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Schemat:} szeregowe połączenie tranzystora \textbf{PMOS}
+  (źródło do \(V_{DD}\)) i \textbf{NMOS} (źródło do GND). Bramki obu
+  tranzystorów są połączone razem jako wejście \(V_{\text{in}}\), a
+  dreny połączone razem jako wyjście \(V_{\text{out}}\).
+\item
+  \textbf{Zasada działania:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    dla \(V_{\text{in}}=0\) (stan niski): NMOS jest wyłączony (odcięty),
+    PMOS w pełni przewodzi \(\implies V_{\text{out}}=V_{DD}\) (stan
+    wysoki),
+  \item
+    dla \(V_{\text{in}}=V_{DD}\) (stan wysoki): PMOS jest wyłączony,
+    NMOS w pełni przewodzi \(\implies V_{\text{out}}=0\) (stan niski). W
+    obu stanach ustalonych jeden z tranzystorów jest zatkany, więc brak
+    jest statycznej ścieżki prądowej z \(V_{DD}\) do GND
+    (\(P_{\text{stat}}\approx 0\), pomijając upływy).
+  \end{itemize}
+\item
+  \textbf{Charakterystyka przejściowa \(V_{\text{out}}(V_{\text{in}})\)}
+  składa się z \textbf{5 obszarów}:
+
+  \begin{enumerate}
+  \def\labelenumi{\arabic{enumi}.}
+  \tightlist
+  \item
+    \(V_{\text{in}}<V_{tn}\): NMOS odcięty, PMOS liniowy
+    \(\implies V_{\text{out}}=V_{DD}\).
+  \item
+    \(V_{tn}\le V_{\text{in}}<V_M\): NMOS w nasyceniu, PMOS liniowy
+    (łagodny spadek \(V_{\text{out}}\)).
+  \item
+    \(V_{\text{in}}\approx V_M\) (próg przełączania, dla symetrycznego
+    inwertera \(V_M=V_{DD}/2\)): \textbf{oba tranzystory w nasyceniu} --
+    bardzo strome zbocze przejścia (duże wzmocnienie napięciowe).
+  \item
+    \(V_M<V_{\text{in}}\le V_{DD}-|V_{tp}|\): NMOS liniowy, PMOS w
+    nasyceniu.
+  \item
+    \(V_{\text{in}}>V_{DD}-|V_{tp}|\): NMOS liniowy, PMOS odcięty
+    \(\implies V_{\text{out}}=0\). Strome zbocze i pełny zakres napięć
+    (\emph{rail-to-rail}) zapewniają wysokie marginesy szumów
+    \(NM_H,NM_L\).
+  \end{enumerate}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{47. Warunki uzyskiwania akcji laserowej i podstawowe
+właściwości światła
+laserowego}\label{warunki-uzyskiwania-akcji-laserowej-i-podstawowe-wux142aux15bciwoux15bci-ux15bwiatux142a-laserowego}
+
+\textbf{Warunki uzyskania akcji laserowej:} 1. \textbf{Inwersja
+obsadzeń:} osiągnięcie sytuacji, w której więcej atomów/nośników
+znajduje się na górnym poziomie laserowym niż na dolnym (\(N_2>N_1\)),
+aby prawdopodobieństwo emisji wymuszonej przewyższało absorpcję. Wymaga
+zewnętrznego \textbf{pompowania} oraz układu co najmniej 3- lub
+4-poziomowego (w stanie równowagi termicznej inwersja jest niemożliwa).
+2. \textbf{Dodatnie sprzężenie zwrotne (rezonator optyczny):} np.
+rezonator Fabry--Pérota utworzony z dwóch zwierciadeł (\(R_1,R_2\)) o
+długości \(L\), utrzymujący fotony wewnątrz ośrodka czynnego. 3.
+\textbf{Warunek progowy (wzmocnienie \(\ge\) straty):} po pełnym obiegu
+światła w rezonatorze wzmocnienie optyczne \(g\) musi zrównoważyć straty
+wewnętrzne \(\alpha\) oraz straty na transmisję przez zwierciadła:
+\[g_{\text{th}}=\alpha+\frac{1}{2L}\ln\left(\frac{1}{R_1 R_2}\right)\]
+\emph{(oraz warunek rezonansu fazowego fali stojącej:
+\(L=m\frac{\lambda}{2n}\)).}
+
+\textbf{Podstawowe właściwości światła laserowego:} *
+\textbf{Monochromatyczność:} bardzo wąskie widmo częstotliwości/długości
+fali. * \textbf{Spójność (koherencja):} czasowa (stała różnica faz w
+czasie -- duża droga koherencji) i przestrzenna (stała różnica faz w
+przekroju wiązki). * \textbf{Kierunkowość:} znikoma rozbieżność kątowa
+wiązki (ograniczona dyfrakcją). * \textbf{Duża jasność i gęstość mocy:}
+możliwość skupienia energii w plamce rzędu długości fali oraz generacji
+ultrakrótkich impulsów o ogromnej mocy szczytowej.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{48. Modulacja światła: mechanizmy fizyczne, przykładowe
+konstrukcje
+modulatorów}\label{modulacja-ux15bwiatux142a-mechanizmy-fizyczne-przykux142adowe-konstrukcje-modulatoruxf3w}
+
+Modulacja polega na zmianie amplitudy (intensywności), fazy,
+częstotliwości lub polaryzacji fali świetlnej sygnałem informacyjnym.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Modulacja bezpośrednia:} zmiana prądu zasilającego diodę
+  laserową (tania i prosta, ale powoduje niepożądane przesunięcie
+  częstotliwości -- \emph{chirp}, ograniczający zasięg transmisyjny).
+\item
+  \textbf{Modulacja zewnętrzna} (stałe świecenie lasera CW + modulator):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Efekt elektrooptyczny (Pockelsa -- liniowy z \(E\), Kerra --
+    kwadratowy z \(E^2\)):} pole elektryczne zmienia współczynnik
+    załamania kryształu (np. \(\text{LiNbO}_3\), KTP).
+    \emph{Konstrukcja:} modulator fazy oraz \textbf{interferometr
+    Macha--Zehndera (MZM)} (przekształca modulację fazy na intensywność;
+    standard w szybkiej telekomunikacji 100G--800G, umożliwia modulację
+    amplitudowo-fazową QAM).
+  \item
+    \textbf{Efekt elektroabsorpcyjny (Franza--Keldysha / QCSE w
+    studniach kwantowych):} pole elektryczne przesuwa krawędź absorpcji
+    półprzewodnika. \emph{Konstrukcja:} \textbf{EAM}
+    (\emph{Electro-Absorption Modulator}), łatwy do integracji na jednym
+    chipie z laserem DFB (tzw. EML).
+  \item
+    \textbf{Efekt akustooptyczny:} fala ultradźwiękowa tworzy ruchomą
+    siatkę dyfrakcyjną (zmianę \(n\)) w krysztale. \emph{Konstrukcja:}
+    \textbf{modulator AOM} (przełącznik Q-switch, przesuwnik
+    częstotliwości).
+  \item
+    \textbf{Efekt magnetooptyczny (Faradaya):} skręcenie płaszczyzny
+    polaryzacji przez pole magnetyczne (głównie izolatory optyczne i
+    przełączniki).
+  \item
+    \textbf{Efekt termooptyczny:} zmiana \(n(T)\) pod wpływem
+    mikrogrzałki w PIC (wolny -- kHz, stosowany do przestrajania
+    filtrów/przełączników).
+  \end{itemize}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{49. Podstawowe mechanizmy oddziaływania światła z
+materią}\label{podstawowe-mechanizmy-oddziaux142ywania-ux15bwiatux142a-z-materiux105}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Absorpcja:} pochłonięcie fotonu z przekazaniem energii
+  układowi (w półprzewodnikach: międzypasmowa dla \(h\nu\ge E_g\),
+  domieszkowa, przez swobodne nośniki, ekscytonowa).
+\item
+  \textbf{Emisja spontaniczna:} losowe przejście wzbudzonego elektronu
+  na niższy poziom z wypromieniowaniem niespójnego fotonu (zasada
+  działania LED).
+\item
+  \textbf{Emisja wymuszona (stymulowana):} padający foton wywołuje
+  przejście z emisją identycznego (spójnego) fotonu (lasery, wzmacniacze
+  optyczne).
+\item
+  \textbf{Odbicie i załamanie:} zmiana kierunku propagacji na granicy
+  ośrodków o różnych \(n\) (prawo Snella, wzory Fresnela, całkowite
+  wewnętrzne odbicie w światłowodach).
+\item
+  \textbf{Rozpraszanie:} sprężyste (Rayleigha, Mie) oraz niesprężyste z
+  wymianą energii z drganiami sieci/cząsteczek (Ramana, Brillouina).
+\item
+  \textbf{Interferencja i dyfrakcja:} nakładanie fal i uginanie na
+  przeszkodach/siatkach o wymiarach porównywalnych z \(\lambda\).
+\item
+  \textbf{Efekty nieliniowe} (przy dużych natężeniach światła):
+  generacja drugiej harmonicznej (SHG), mieszanie czterofalowe (FWM),
+  efekt Kerra (samomodulacja fazy SPM).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{50. Podstawowe półprzewodnikowe elementy
+fotoniczne}\label{podstawowe-puxf3ux142przewodnikowe-elementy-fotoniczne}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Źródła światła:} diody elektroluminescencyjne (\textbf{LED}),
+  diody laserowe krawędziowe (\textbf{LD} -- Fabry--Pérota, DFB, DBR),
+  lasery o emisji powierzchniowej (\textbf{VCSEL}).
+\item
+  \textbf{Detektory optyczne:} fotodiody \textbf{PN, PIN}, lawinowe
+  \textbf{APD}, fototranzystory, matryce obrazowe CMOS/CCD, fotodiody
+  SPAD.
+\item
+  \textbf{Ogniwa fotowoltaiczne (słoneczne):} konwersja energii
+  promieniowania na prąd stały.
+\item
+  \textbf{Wzmacniacze i modulatory:} półprzewodnikowe wzmacniacze
+  optyczne (\textbf{SOA}), modulatory elektroabsorpcyjne (\textbf{EAM}),
+  krzemowe modulatory MZM oparte na złączu p-n (efekt dyspersji
+  plazmowej).
+\item
+  \textbf{Elementy prowadzenia i kierowania światła (w układach PIC):}
+  falowody (pasmowe, żebrowe), sprzęgacze kierunkowe i MMI,
+  demultipleksery widmowe (AWG, rezonatory pierścieniowe), przełączniki
+  optyczne, sprzęgacze siatkowe (\emph{grating couplers}).
+\item
+  \textbf{Optoizolatory (transoptory):} zintegrowany emiter (LED) i
+  detektor izolujący galwanicznie dwa obwody.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{51. Podstawowe mechanizmy transportu ciepła, przykłady
+występowania,
+znaczenie}\label{podstawowe-mechanizmy-transportu-ciepux142a-przykux142ady-wystux119powania-znaczenie}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Przewodzenie (kondukcja):} przekazywanie energii kinetycznej
+  drgań sieci (fononów) i swobodnych elektronów w ciele stałym lub
+  nieruchomym płynie. Opisane \textbf{prawem Fouriera}:
+  \[q=-k\frac{dT}{dx}\] gdzie \(k\text{ [W/(m}\cdot\text{K)]}\) to
+  przewodność cieplna. \emph{Przykład:} przepływ ciepła z krzemu przez
+  lut/pastę termoprzewodzącą do podstawy radiatora.
+\item
+  \textbf{Konwekcja:} transport ciepła poprzez makroskopowy ruch płynu
+  (powietrza, wody, oleju). Opisana \textbf{prawem Newtona}:
+  \[q=h(T_s-T_\infty)\] gdzie \(h\) to współczynnik przejmowania ciepła.
+  \emph{Przykład:} unoszenie powietrza wokół radiatora (naturalna) lub
+  wymuszony nawiew wentylatorem.
+\item
+  \textbf{Promieniowanie termiczne:} wymiana energii za pomocą fal
+  elektromagnetycznych (niewymagająca ośrodka). Opisane \textbf{prawem
+  Stefana--Boltzmanna}: \[q=\varepsilon\sigma(T_s^4-T_\infty^4)\] gdzie
+  \(\varepsilon\) to emisyjność powierzchni,
+  \(\sigma=5{,}67\cdot 10^{-8}\text{ W/(m}^2\text{K}^4)\).
+  \emph{Przykład:} chłodzenie urządzeń kosmicznych i wkład ciemnych,
+  anodowanych radiatorów.
+\end{enumerate}
+
+\textbf{Znaczenie w elektronice:} temperatura złącza \(T_j\) rośnie wraz
+ze stratami mocy (\(T_j=T_a+P\cdot R_{\text{th},ja}\)). Nadmierne
+nagrzewanie wykładniczo przyspiesza degradację układów (prawo
+Arrheniusa), obniża parametry (dryft termiczny, spadek \(\mu\), wzrost
+upływów) i prowadzi do nieodwracalnych uszkodzeń (rozwarstwienie,
+topnienie spoin).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{52. Materiały magnetyczne (krzywa magnesowania,
+przenikalność,
+klasyfikacja)}\label{materiaux142y-magnetyczne-krzywa-magnesowania-przenikalnoux15bux107-klasyfikacja}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Zależność i przenikalność magnetyczna:} indukcja magnetyczna
+  \(B\) wiąże się z natężeniem pola \(H\) poprzez:
+  \[B=\mu H=\mu_0\mu_r H\] gdzie \(\mu_0=4\pi\cdot 10^{-7}\text{ H/m}\),
+  a \(\mu_r\) to względna przenikalność magnetyczna. Dla ferromagnetyków
+  zależność jest nieliniowa i wykazuje \textbf{pętlę histerezy} (cechy:
+  \textbf{indukcja nasycenia \(B_s\)}, \textbf{remanencja \(B_r\)} --
+  indukcja pozostałościowa dla \(H=0\), \textbf{koercja \(H_c\)} -- pole
+  potrzebne do rozmagnesowania; pole pętli odpowiada stratom na
+  histerezę w cyklu).
+\item
+  \textbf{Klasyfikacja:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Diamagnetyki (\(\mu_r<1\), np. \(\text{Cu,Bi,Si,Ag}\)):}
+    słabo osłabiają pole zewnętrzne (wrażliwość \(\chi<0\)).
+  \item
+    \textbf{Paramagnetyki (\(\mu_r>1\), np. \(\text{Al,Pt,O}_2\)):}
+    słabo wzmacniają pole (\(\chi>0\), bardzo małe).
+  \item
+    \textbf{Ferromagnetyki (\(\mu_r\gg 1\), np. \(\text{Fe,Ni,Co}\),
+    stopy):} domeny magnetyczne zapewniające silne namagnesowanie i
+    histerezę:
+
+    \begin{itemize}
+    \tightlist
+    \item
+      \emph{magnetycznie miękkie} (wąska pętla, małe \(H_c\), duże
+      \(\mu_r\), małe straty -- rdzenie transformatorów, dławików,
+      ekrany),
+    \item
+      \emph{magnetycznie twarde} (szeroka pętla, duże \(H_c\) i \(B_r\)
+      -- magnesy trwałe np. NdFeB, AlNiCo).
+    \end{itemize}
+  \item
+    \textbf{Ferrimagnetyki (ferryty):} materiały ceramiczne o bardzo
+    dużej rezystywności elektrycznej (minimalne straty na prądy wirowe)
+    -- rdzenie do przetwornic impulsowych i układów w.cz.
+  \item
+    \textbf{Antyferromagnetyki:} momenty magnetyczne sąsiednich atomów
+    znoszą się wzajemnie (np. MnO).
+  \end{itemize}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{53. Kryteria doboru szerokości ścieżek i odległości między
+ścieżkami w obwodzie drukowanym
+(PCB)}\label{kryteria-doboru-szerokoux15bci-ux15bcieux17cek-i-odlegux142oux15bci-miux119dzy-ux15bcieux17ckami-w-obwodzie-drukowanym-pcb}
+
+\textbf{Szerokość ścieżki:} * \textbf{Obciążalność prądowa i przyrost
+temperatury \(\Delta T\):} dobierana na podstawie normy
+\textbf{IPC-2152} (zależy od prądu \(I\), grubości miedzi np.
+\(35\text{ }\mu\text{m}\) = \(1\text{ oz}\), tego czy ścieżka jest
+zewnętrzna czy wewnętrzna, oraz obecności płaszczyzn masy). *
+\textbf{Dopuszczalny spadek napięcia} (\(V=I\cdot R\)) i straty mocy dla
+linii zasilających. * \textbf{Kontrola impedancji falowej} (\(Z_0\), np.
+\(50\text{ }\Omega\) dla linii pojedynczych RF lub
+\(90/100\text{ }\Omega\) dla par różnicowych) -- zależy od szerokości
+ścieżki, grubości i \(\varepsilon_r\) dielektryka do najbliższej
+płaszczyzny odniesienia. * \textbf{Możliwości technologiczne fabryki
+PCB} (minimalna szerokość ścieżki w danej klasie wykonania).
+
+\textbf{Odległość między ścieżkami:} * \textbf{Bezpieczeństwo
+elektryczne i napięcie przebicia:} minimalny odstęp w powietrzu
+(\emph{clearance}) i po powierzchni izolatora (\emph{creepage}) zgodnie
+z normami \textbf{IPC-2221 / IEC 62368-1} (zależy od napięcia roboczego,
+stopnia zanieczyszczenia i pokrycia maską lutowniczą). *
+\textbf{Integralność sygnałów / redukcja przesłuchów
+(\emph{crosstalk}):} zwiększenie separacji (np. praktyczna
+\textbf{reguła 3W} -- odstęp między środkami ścieżek \(\ge 3\times\)
+szerokość ścieżki) dla sygnałów szybkich i zegarowych. *
+\textbf{Ograniczenia technologiczne wytwarzania i lutowania} (unikanie
+zwarć podczas trawienia i mostków lutowniczych).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{54. Prawa Kirchhoffa i zasada
+Tellegena}\label{prawa-kirchhoffa-i-zasada-tellegena}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{I prawo Kirchhoffa (prądowe, KCL):} algebraiczna suma prądów
+  wpływających i wypływających z dowolnego węzła obwodu jest równa zeru
+  (wynika z zasady zachowania ładunku elektrycznego):
+  \[\sum_{k=1}^{m}I_k=0\]
+\item
+  \textbf{II prawo Kirchhoffa (napięciowe, KVL):} algebraiczna suma
+  napięć na wszystkich gałęziach wzdłuż dowolnego oczka zamkniętego
+  obwodu jest równa zeru (wynika z zachowawczości pola
+  elektrostatycznego w obwodach o stałych skupionych):
+  \[\sum_{k=1}^{n}U_k=0\]
+\item
+  \textbf{Zasada (twierdzenie) Tellegena:} dla dowolnego obwodu
+  skupionego o \(b\) gałęziach, jeśli zbiór prądów \(\{I_k\}\) spełnia
+  KCL, a zbiór napięć \(\{U_k\}\) spełnia KVL dla tej samej topologii
+  grafu (nawet jeśli pochodzą z różnych chwil czasu lub różnych
+  elementów o tej samej strukturze połączeń), to:
+  \[\sum_{k=1}^{b}U_k I_k=0\] W szczególnym przypadku dla jednego obwodu
+  w tej samej chwili czasu jest to \textbf{zasada zachowania mocy} (suma
+  mocy pobieranych równa sumie mocy dostarczanych przez źródła). Jest
+  niezależna od liniowości czy pasywności elementów.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{55. Rodzaje i podstawowe parametry laminatów stosowanych do
+wytwarzania
+PCB}\label{rodzaje-i-podstawowe-parametry-laminatuxf3w-stosowanych-do-wytwarzania-pcb}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rodzaje laminatów:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{FR-4:} najpopularniejszy laminat z włókna szklanego
+    przesyconego trudnopalną żywicą epoksydową (tani, dobra wytrzymałość
+    mechaniczna, ograniczenia dla mikrofal).
+  \item
+    \textbf{CEM-1 / CEM-3:} tańsze kompozyty
+    papierowo-szklano-epoksydowe (zwykle płytki jednostronne/proste
+    dwustronne).
+  \item
+    \textbf{Laminaty w.cz. (np. Rogers, PTFE/Teflon):} bardzo małe
+    straty dielektryczne i stabilne \(\varepsilon_r\) w zakresie GHz.
+  \item
+    \textbf{Poliimid (PI):} stosowany w obwodach elastycznych
+    (\textbf{FPC}) oraz do pracy w wysokich temperaturach.
+  \item
+    \textbf{Podłoża metalowe (IMS/MCPCB, rdzeń Al lub Cu):} doskonałe
+    odprowadzanie ciepła (moduły LED dużej mocy, energoelektronika).
+  \item
+    \textbf{Ceramiczne (\(\text{Al}_2\text{O}_3,\text{AlN}\)):}
+    ekstremalna stabilność termiczna i bardzo wysokie częstotliwości.
+  \end{itemize}
+\item
+  \textbf{Podstawowe parametry:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    temperatura zeszklenia \(T_g\) (typowo
+    \(130\text{–}170^\circ\text{C}\), dla lutowania bezołowiowego zaleca
+    się High-\(T_g\)),
+  \item
+    stała dielektryczna \(\varepsilon_r\) (\(D_k\), dla FR-4 ok.
+    \(4{,}2\text{–}4{,}6\)),
+  \item
+    tangens kąta strat dielektrycznych \(\tan\delta\) (\(D_f\), im
+    mniejszy, tym mniejsze straty w.cz.; FR-4 \(\approx 0{,}02\), Rogers
+    \(\approx 0{,}001\text{–}0{,}004\)),
+  \item
+    współczynnik rozszerzalności cieplnej \textbf{CTE} (szczególnie w
+    osi Z -- ryzyko pękania przelotek),
+  \item
+    temperatura rozkładu \(T_d\), wytrzymałość napięciowa, odporność na
+    prądy pełzające \textbf{CTI}, klasa palności (UL 94 V-0), chłonność
+    wilgoci oraz grubość folii miedzi (\(18/35/70\text{ }\mu\text{m}\)).
+  \end{itemize}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{56. Czwórniki -- opis macierzowy i łączenie
+czwórników}\label{czwuxf3rniki-opis-macierzowy-i-ux142ux105czenie-czwuxf3rnikuxf3w}
+
+\textbf{Czwórnik} to obwód elektryczny posiadający dwie pary zacisków
+(port wejściowy \(U_1,I_1\) oraz wyjściowy \(U_2,I_2\)).
+
+\textbf{Opisy macierzowe (dla układów liniowych):} *
+\textbf{Impedancyjny (\(Z\)):}
+\(\begin{bmatrix}U_1\\U_2\end{bmatrix}=\begin{bmatrix}Z_{11}&Z_{12}\\Z_{21}&Z_{22}\end{bmatrix}\begin{bmatrix}I_1\\I_2\end{bmatrix}\)
+* \textbf{Admitancyjny (\(Y\)):}
+\(\begin{bmatrix}I_1\\I_2\end{bmatrix}=\begin{bmatrix}Y_{11}&Y_{12}\\Y_{21}&Y_{22}\end{bmatrix}\begin{bmatrix}U_1\\U_2\end{bmatrix}\)
+* \textbf{Hybrydowy (\(H\)):}
+\(\begin{bmatrix}U_1\\I_2\end{bmatrix}=\begin{bmatrix}H_{11}&H_{12}\\H_{21}&H_{22}\end{bmatrix}\begin{bmatrix}I_1\\U_2\end{bmatrix}\)
+(klasycznie do opisu tranzystorów) * \textbf{Odwrotnie hybrydowy
+(\(G\)):} wyraża \(I_1,U_2\) przez \(U_1,I_2\). * \textbf{Łańcuchowy
+(\(A\) / \(ABCD\)):}
+\(\begin{bmatrix}U_1\\I_1\end{bmatrix}=\begin{bmatrix}A&B\\C&D\end{bmatrix}\begin{bmatrix}U_2\\-I_2\end{bmatrix}\)
+(prąd wyjściowy liczony jako wypływający). * \textbf{Macierz
+rozproszenia (\(S\)):} wiąże fale padające i odbite mocy -- standard w
+technice w.cz. i mikrofalowej.
+
+\textbf{Sposoby łączenia i odpowiednia operacja na macierzach} (przy
+zachowaniu warunku regularności Brune'a): * połączenie
+\textbf{szeregowe} (we i wy): dodawanie macierzy \textbf{\(Z\)}
+(\(Z=Z'+Z''\)), * połączenie \textbf{równoległe} (we i wy): dodawanie
+macierzy \textbf{\(Y\)} (\(Y=Y'+Y''\)), * połączenie
+\textbf{szeregowo--równoległe}: dodawanie macierzy \textbf{\(H\)}, *
+połączenie \textbf{równoległo--szeregowe}: dodawanie macierzy
+\textbf{\(G\)}, * połączenie \textbf{kaskadowe (łańcuchowe)}: mnożenie
+macierzy łańcuchowych \textbf{\(A\)} (\(A=A'\cdot A''\)).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{57. Lutowanie na fali a lutowanie rozpływowe --
+porównanie}\label{lutowanie-na-fali-a-lutowanie-rozpux142ywowe-poruxf3wnanie}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Cecha
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Lutowanie na fali (\emph{wave soldering})
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Lutowanie rozpływowe (\emph{reflow soldering})
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Główne przeznaczenie} & Elementy przewlekane \textbf{THT} (oraz
+ew. klejone SMD od spodu) & Elementy powierzchniowe \textbf{SMT} (w tym
+drobny raster, QFN, BGA) \\
+\textbf{Technologia procesu} & Nanoszenie topnika, podgrzewanie wstępne,
+przesuw płytki nad falą stopionego lutowia w tyglu & Nakładanie pasty
+lutowniczej przez szablon, ułożenie komponentów (\emph{pick \& place}),
+przejazd przez piec strefowy \\
+\textbf{Profil temperaturowy} & Krótkotrwały kontakt spodu PCB ze stopem
+(\(250\text{–}265^\circ\text{C}\)), duży szok termiczny & Precyzyjnie
+kontrolowany profil wielostrefowy (\emph{preheat, soak, reflow,
+cooling}) \\
+\textbf{Ograniczenia i ryzyka} & Zjawisko zacieniania wysokich SMD,
+mostki lutownicze, duży stres termiczny elementów & Wyższe wymagania na
+czystość i precyzję sitodruku pasty, wady typu \emph{tombstoning} lub
+\emph{voids} pod padami termicznymi \\
+\textbf{Obustronne SMD} & Wymaga klejenia od spodu & Naturalnie
+obsługiwane w dwóch przejściach przez piec \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{58. Pojęcie błędu pomiaru, klasyfikacja błędów i ich
+źródła}\label{pojux119cie-bux142ux119du-pomiaru-klasyfikacja-bux142ux119duxf3w-i-ich-ux17aruxf3dux142a}
+
+\textbf{Błąd bezwzględny pomiaru} to różnica między wynikiem pomiaru
+\(x_m\) a wartością rzeczywistą (lub umownie prawdziwą) \(x_r\):
+\(\Delta x=x_m-x_r\). \textbf{Błąd względny:}
+\(\delta=\frac{\Delta x}{x_r}\cdot 100\%\).
+
+\textbf{Klasyfikacja błędów i źródła:} * \textbf{Błędy grube (pomyłki):}
+wynikają z nieuwagi lub błędu operatora (zły odczyt, błędny zakres,
+wadliwy układ pomiarowy) -- należy je wykryć i odrzucić. * \textbf{Błędy
+systematyczne:} mają stałą wartość lub zmieniają się według określonego
+prawa w powtarzanych pomiarach. \emph{Źródła:} wady kalibracji i klasa
+przyrządu, wpływ metody pomiarowej (np. obciążenie układu rezystancją
+woltomierza), warunki środowiskowe (temperatura, wilgotność). Można je
+minimalizować lub skorygować poprawkami. * \textbf{Błędy przypadkowe
+(losowe):} zmieniają się w sposób nieprzewidywalny co do wartości i
+znaku. \emph{Źródła:} szumy termiczne i śrutowe, dryft, zakłócenia
+zewnętrzne, luzy mechaniczne, skończona rozdzielczość. Minimalizuje się
+je przez wielokrotny pomiar i uśrednianie (ocena statystyczna --
+odchylenie standardowe).
+
+\emph{(Współczesna metrologia zgodnie z GUM posługuje się pojęciem
+\textbf{niepewności pomiaru}: typu A -- szacowanej statystycznie oraz
+typu B -- szacowanej na podstawie specyfikacji, certyfikatów itp.).}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{59. Istota pojęć: aproksymacja, interpolacja,
+ekstrapolacja}\label{istota-pojux119ux107-aproksymacja-interpolacja-ekstrapolacja}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Interpolacja:} wyznaczanie funkcji (np. wielomianu, funkcji
+  sklejanej \emph{spline}), która przechodzi \textbf{dokładnie przez
+  wszystkie znane punkty pomiarowe} (węzły) i służy do szacowania
+  wartości pomiędzy nimi (wewnątrz przedziału danych). Stosowana dla
+  danych bez szumów lub tablicowych (wrażliwa na szum pomiarowy --
+  ryzyko oscylacji, np. zjawisko Rungego).
+\item
+  \textbf{Aproksymacja:} znalezienie stosunkowo prostej funkcji modelu,
+  która \textbf{nie musi przechodzić dokładnie przez żaden z punktów},
+  ale najlepiej oddaje ogólny trend danych (minimalizując błąd globalny,
+  najczęściej \textbf{metodą najmniejszych kwadratów -- MNK}). Doskonała
+  do dopasowania prawa fizycznego i wygładzania zaszumionych danych
+  pomiarowych.
+\item
+  \textbf{Ekstrapolacja:} szacowanie wartości funkcji \textbf{poza
+  zakresem znanych danych pomiarowych} (np. przewidywanie przyszłych
+  wartości na podstawie historycznych). Jest obarczona bardzo dużym
+  ryzykiem błędu, ponieważ rzeczywisty układ może zmienić swoje
+  zachowanie poza zbadanym przedziałem.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{60. Zasada działania oscyloskopu cyfrowego
+(DSO)}\label{zasada-dziaux142ania-oscyloskopu-cyfrowego-dso}
+
+Oscyloskop cyfrowy rejestruje przebieg czasowy sygnału napięciowego w
+postaci dyskretnych próbek cyfrowych i prezentuje go na ekranie:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Tor wejściowy (analogowy \emph{front-end}):} dzielnik napięcia
+  / tłumik, przełącznik sprzężenia AC/DC/GND i wzmacniacz o regulowanym
+  wzmocnieniu, dopasowujący sygnał do zakresu przetwornika A/C.
+\item
+  \textbf{Próbkowanie i przetwornik A/C (ADC):} próbkuje sygnał z
+  określoną częstotliwością \(f_s\) i kwantuje amplitudę na wartość
+  cyfrową (np. 8, 10 lub 12 bitów).
+\item
+  \textbf{Pamięć akwizycji:} przechowuje ciąg próbek z szybkością
+  próbkowania sięgającą nawet GS/s--TS/s.
+\item
+  \textbf{Układ wyzwalania (\emph{trigger}):} wykrywa zadane zdarzenie
+  (zbocze, szerokość impulsu, protokół) i stabilizuje obraz oraz
+  synchronizuje moment zapisu próbek względem chwili wyzwolenia
+  (umożliwia obserwację sygnału sprzed wyzwalania --
+  \emph{pre-trigger}).
+\item
+  \textbf{Procesor / DSP i wyświetlacz:} rekonstruuje przebieg
+  (interpolacja \(\sin x/x\) lub liniowa), wylicza pomiary automatyczne,
+  analizę FFT i dekodowanie magistral (SPI, I2C, UART).
+\end{enumerate}
+
+\textbf{Kluczowe parametry:} pasmo analogowe \((-3\text{ dB})\),
+maksymalna częstotliwość próbkowania \(f_s\) (wymóg Nyquista--Shannona),
+głębokość pamięci (decyduje o utrzymaniu wysokiego \(f_s\) przy długiej
+podstawie czasu), rozdzielczość pionowa (ENOB).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{61. Paradygmaty programowania: strukturalny, obiektowy i
+funkcyjny}\label{paradygmaty-programowania-strukturalny-obiektowy-i-funkcyjny}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Strukturalny (imperatywny):} opiera się na sekwencyjnym
+  wykonywaniu instrukcji modyfikujących stan pamięci (zmienne) z
+  wykorzystaniem trzech podstawowych konstrukcji: sekwencji, wyboru
+  (\texttt{if/switch}) i pętli (\texttt{for/while}), oraz dzieleniu
+  programu na funkcje/podprogramy (bez instrukcji \texttt{goto}).
+  \emph{Przykłady:} C, Pascal.
+\item
+  \textbf{Obiektowy (OOP):} organizuje program wokół \textbf{obiektów},
+  łączących dane (stan) z metodami (zachowaniem) operującymi na tych
+  danych. Wykorzystuje abstrakcję, hermetyzację, dziedziczenie i
+  polimorfizm. \emph{Przykłady:} C++, Java, C\#, Python.
+\item
+  \textbf{Funkcyjny (deklaratywny):} traktuje obliczenia jako ewaluację
+  \textbf{czystych funkcji} matematycznych (ten sam argument zawsze daje
+  ten sam wynik, brak efektów ubocznych), promuje niemutowalność danych
+  (\emph{immutability}), rekurencję oraz funkcje wyższego rzędu
+  (\texttt{map}, \texttt{filter}, \texttt{reduce}). \emph{Przykłady:}
+  Haskell, Erlang, Clojure (elementy także w nowoczesnym C++, Pythonie,
+  JS, Rust).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{62. Wzorce projektowe (w programowaniu) -- dwa wybrane
+przykłady}\label{wzorce-projektowe-w-programowaniu-dwa-wybrane-przykux142ady}
+
+\textbf{Wzorzec projektowy} to ogólny, sprawdzony i wielokrotnie
+używalny schemat rozwiązania powtarzającego się problemu projektowego w
+inżynierii oprogramowania (klasyfikacja GoF dzieli je na
+\emph{kreacyjne}, \emph{strukturalne} i \emph{behawioralne}).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Singleton (wzorzec kreacyjny):} gwarantuje, że dana klasa ma w
+  aplikacji \textbf{dokładnie jedną instancję} oraz udostępnia globalny
+  punkt dostępu do niej (prywatny konstruktor + statyczna metoda
+  \texttt{getInstance()}). \emph{Zastosowanie:} menedżer logowania
+  (\emph{logger}), współdzielona pula zasobów, obiekt reprezentujący
+  konfigurację aplikacji lub unikatowy sterownik magistrali sprzętowej
+  (np. jedyny kontroler wyświetlacza w systemie).
+\item
+  \textbf{Observer / Obserwator (wzorzec behawioralny):} definiuje
+  zależność jeden-do-wielu między obiektami. Gdy obiekt obserwowany
+  (\emph{Subject}) zmienia swój stan, automatycznie powiadamia wszystkie
+  zarejestrowane obiekty obserwujące (\emph{Observers}), co zapewnia
+  luźne powiązanie (\emph{loose coupling}). \emph{Zastosowanie:} obsługa
+  zdarzeń w interfejsach graficznych (kliknięcie przycisku aktualizuje
+  wiele komponentów) lub powiadamianie modułów aplikacji o nowym
+  odczycie z czujnika / zmianie modelu w architekturze MVC.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{63. Prawo Amdahla i jego konsekwencje dla obliczeń
+współbieżnych}\label{prawo-amdahla-i-jego-konsekwencje-dla-obliczeux144-wspuxf3ux142bieux17cnych}
+
+\textbf{Prawo Amdahla} określa maksymalne teoretyczne przyspieszenie
+(\emph{speedup}) \(S\) wykonania zadania przy użyciu \(N\) procesorów
+(rdzeni), gdy część programu \(P\) (\(0\le P\le 1\)) można zrównoleglić,
+a część \((1-P)\) musi być wykonywana ściśle sekwencyjnie:
+
+\[S(N)=\frac{1}{(1-P)+\frac{P}{N}}\]
+
+W granicy dla nieskończonej liczby procesorów (\(N\to\infty\)):
+
+\[S_{\max}=\frac{1}{1-P}\]
+
+\textbf{Konsekwencje:} * Nawet niewielka część sekwencyjna drastycznie
+ogranicza skalowalność. Przykładowo: jeśli tylko \(10\%\) programu jest
+sekwencyjne (\(P=0{,}9\)), maksymalne przyspieszenie przy dowolnie dużej
+liczbie rdzeni nigdy nie przekroczy \(10\times\)! * W praktyce dochodzą
+jeszcze narzuty synchronizacji, komunikacji między rdzeniami i dostępu
+do wspólnej pamięci, więc realne przyspieszenie jest jeszcze mniejsze.
+Projektowanie wydajnych systemów wielordzeniowych wymaga przede
+wszystkim minimalizacji sekcji krytycznych i sekwencyjnych.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{64. Koncepcje programowania obiektowego: abstrakcja,
+hermetyzacja, dziedziczenie,
+polimorfizm}\label{koncepcje-programowania-obiektowego-abstrakcja-hermetyzacja-dziedziczenie-polimorfizm}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Abstrakcja:} wyodrębnienie kluczowych cech i zachowań
+  modelowanego obiektu przy jednoczesnym ukryciu zbędnych szczegółów
+  implementacyjnych (np. klasy abstrakcyjne, interfejsy -- użytkownik
+  korzysta z metody \texttt{send()}, nie wiedząc, jak działa protokół
+  fizyczny).
+\item
+  \textbf{Hermetyzacja (enkapsulacja):} grupowanie danych (pól) oraz
+  metod w jednej klasie i kontrolowanie dostępu do wewnętrznego stanu
+  (modyfikatory \texttt{private}/\texttt{protected}/\texttt{public}).
+  Chroni spójność obiektu (walidacja w setterach) i ułatwia późniejszą
+  zmianę implementacji bez psucia reszty kodu.
+\item
+  \textbf{Dziedziczenie:} mechanizm tworzenia nowych klas (pochodnych)
+  na bazie istniejących (bazowych), które przejmują ich atrybuty i
+  metody oraz mogą je rozszerzać lub nadpisywać (relacja
+  \emph{jest-rodzajem}, ponowne użycie kodu).
+\item
+  \textbf{Polimorfizm:} zdolność traktowania obiektów różnych klas
+  pochodnych w jednolity sposób poprzez wspólny interfejs lub klasę
+  bazową. \emph{Polimorfizm dynamiczny} (późne wiązanie, metody
+  wirtualne) wywołuje implementację właściwą dla rzeczywistego typu
+  obiektu w czasie działania programu; \emph{statyczny} obejmuje
+  przeciążanie funkcji i szablony.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{65. Podstawowe operacje na różnych typach kolekcji i ich
+złożoność
+obliczeniowa}\label{podstawowe-operacje-na-ruxf3ux17cnych-typach-kolekcji-i-ich-zux142oux17conoux15bux107-obliczeniowa}
+
+\emph{(Złożoności średnie w notacji dużego \(O\) dla \(n\) elementów;
+wartości w nawiasach oznaczają przypadek pesymistyczny).}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Kolekcja / implementacja
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dostęp po indeksie
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Wyszukiwanie po wartości/kluczu
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Wstawianie / usuwanie na końcu
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Wstawianie / usuwanie na początku lub w środku
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Tablica dynamiczna} (np. \texttt{std::vector},
+\texttt{ArrayList}) & \(O(1)\) & \(O(n)\) (lub \(O(\log n)\) dla
+posortowanej) & \(O(1)\) zamortyzowane (\(O(n)\) przy realokacji) &
+\(O(n)\) (wymaga przesuwania elementów) \\
+\textbf{Lista dwukierunkowa} (np. \texttt{std::list},
+\texttt{LinkedList}) & \(O(n)\) & \(O(n)\) & \(O(1)\) & \(O(1)\) (jeśli
+mamy iterator/wskaźnik; samo dotarcie \(O(n)\)) \\
+\textbf{Tablica haszująca} (\texttt{unordered\_map}, \texttt{HashMap},
+\texttt{HashSet}) & brak & \(O(1)\) (\(O(n)\) przy kolizjach) & \(O(1)\)
+(\(O(n)\) przy rehashingu) & \(O(1)\) (\(O(n)\) przy kolizjach) \\
+\textbf{Zrównoważone drzewo BST} (\texttt{std::map}, \texttt{TreeMap} --
+np. RB-Tree) & brak & \(O(\log n)\) & \(O(\log n)\) & \(O(\log n)\)
+(zachowuje porządek kluczy) \\
+\end{longtable}
+}
+
+\emph{(Stosy LIFO i kolejki FIFO realizowane np. na tablicy cyklicznej
+lub liście oferują operacje \texttt{push}/\texttt{pop} w czasie
+\(O(1)\)).}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{66. Wzorzec Model--Widok--Kontroler (MVC) w projektowaniu
+aplikacji z
+GUI}\label{wzorzec-modelwidokkontroler-mvc-w-projektowaniu-aplikacji-z-gui}
+
+Wzorzec architektoniczny rozdzielający odpowiedzialności w aplikacji na
+trzy niezależne warstwy:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Model:} reprezentuje dane aplikacji, jej stan oraz logikę
+  biznesową (np. dostęp do bazy danych, walidacja reguł domenowych). Nie
+  wie nic o tym, jak dane będą wyświetlane.
+\item
+  \textbf{Widok (View):} warstwa prezentacji -- interfejs graficzny
+  (GUI/HTML), który pobiera dane z Modelu i wizualizuje je
+  użytkownikowi. Nie zawiera logiki biznesowej.
+\item
+  \textbf{Kontroler (Controller):} odbiera zdarzenia/akcje użytkownika z
+  Widoku (kliknięcia, żądania HTTP), interpretuje je, wywołuje
+  odpowiednie modyfikacje w Modelu i decyduje o odświeżeniu lub wyborze
+  Widoku.
+\end{itemize}
+
+\textbf{Zalety:} przejrzysta separacja warstw (rozwój równoległy przez
+projektantów UI i programistów backendu), łatwe testowanie jednostkowe
+logiki (Model niezależny od GUI), możliwość podłączenia wielu różnych
+widoków (np. tabela i wykres) do jednego modelu.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{67. Wady, zalety i zastosowania formatów: CSV, XML, YAML,
+JSON,
+Markdown}\label{wady-zalety-i-zastosowania-formatuxf3w-csv-xml-yaml-json-markdown}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Format
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Zalety
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Wady
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Zastosowania
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{CSV} & Bardzo mały narzut, prostota, idealny do danych
+tabelarycznych & Brak natywnej hierarchii/zagnieżdżeń, brak typów danych
+i standardu kodowania/separatora & Eksport danych pomiarowych, arkusze
+kalkulacyjne, bazy danych \\
+\textbf{XML} & Bogata walidacja schematów (XSD), atrybuty, przestrzenie
+nazw, komentarze & Duża rozwlekłość (ogromny narzut tagów), wolniejsze
+parsowanie & Usługi SOAP, dokumenty biurowe (DOCX/SVG), konfiguracje
+\emph{enterprise} \\
+\textbf{JSON} & Lekki, zwięzły, natywnie mapowany na obiekty w niemal
+każdym języku, typy danych & Brak komentarzy i dat, mniej czytelny przy
+bardzo głębokich konfiguracjach & API REST, komunikacja IoT/web, pliki
+konfiguracyjne \\
+\textbf{YAML} & Wyjątkowo czytelny dla człowieka, komentarze,
+kotwice/aliasy & Wrażliwość na wcięcia (spacje), niejednoznaczności
+typów (np. \emph{Norway problem}), wolniejsze parsowanie & Pliki
+konfiguracyjne DevOps/CI-CD (Docker, Kubernetes, Ansible) \\
+\textbf{Markdown} & Bardzo prosta, lekka składnia, czytelny nawet w
+postaci surowego tekstu & Brak jednego ścisłego standardu dla rozszerzeń
+(tabele, wzory matematyczne), nie służy do danych strukturalnych &
+Dokumentacja techniczna (\texttt{README}), bazy wiedzy, notatki,
+generowanie stron/PDF \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{68. Standard Unicode wraz z używanymi sposobami kodowania
+znaków}\label{standard-unicode-wraz-z-uux17cywanymi-sposobami-kodowania-znakuxf3w}
+
+\textbf{Unicode} to międzynarodowy standard kodowania znaków dążący do
+objęcia wszystkich systemów pisma świata, symboli technicznych oraz
+emoji (ponad \(1{,}1\text{ mln}\) możliwych pozycji). Każdemu znakowi
+przypisuje unikatowy \textbf{punkt kodowy} (\emph{code point}), np.
+\texttt{U+0041} (\texttt{A}), \texttt{U+0104} (\texttt{Ą}). Unicode
+definiuje zbiór znaków, natomiast \textbf{UTF} (\emph{Unicode
+Transformation Format}) określa sposób zapisu tych punktów jako ciągów
+bajtów:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{UTF-8:} kodowanie o zmiennej długości (\(1\text{–}4\) bajty na
+  znak). W pełni wstecznie kompatybilne z 7-bitowym ASCII (\(1\) bajt);
+  polskie znaki zajmują \(2\) bajty. Nie wymaga BOM (\emph{Byte Order
+  Mark}), brak problemu kolejności bajtów (\emph{endianness}).
+  Dominujący standard w internecie i systemach uniksowych.
+\item
+  \textbf{UTF-16:} używa \(2\) bajtów (dla planu BMP) lub \(4\) bajtów
+  (pary surogatów). Stosowane wewnętrznie m.in. w Windows, Javie,
+  JavaScript/C\#. Wymaga określenia kolejności bajtów (UTF-16LE /
+  UTF-16BE).
+\item
+  \textbf{UTF-32:} kodowanie o stałej długości \(4\) bajtów na każdy
+  znak. Proste indeksowanie znaków w \(O(1)\), ale bardzo duże zużycie
+  pamięci (rzadko używane do transmisji/zapisu plików).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{69. Rodzaje interfejsów użytkownika we współczesnych
+systemach operacyjnych: wady i
+zalety}\label{rodzaje-interfejsuxf3w-uux17cytkownika-we-wspuxf3ux142czesnych-systemach-operacyjnych-wady-i-zalety}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{CLI (wiersz poleceń, np. Bash, PowerShell):} \emph{Zalety:}
+  błyskawiczna praca doświadczonych użytkowników, łatwa automatyzacja
+  (skrypty), minimalne zużycie zasobów, idealne do zdalnej administracji
+  (SSH). \emph{Wady:} wysoki próg wejścia (wymaga znajomości poleceń i
+  składni), słaba intuicyjność dla laików.
+\item
+  \textbf{TUI (tekstowy interfejs pseudo-graficzny, np. \texttt{htop},
+  \texttt{mc}):} \emph{Zalety:} lekki jak CLI, ale pozwala na nawigację
+  menu/oknami w terminalu przez SSH. \emph{Wady:} ograniczone możliwości
+  graficzne i multimedialne.
+\item
+  \textbf{GUI (graficzny interfejs użytkownika -- WIMP: okna, ikony,
+  menu, wskaźnik):} \emph{Zalety:} bardzo intuicyjny i łatwy do
+  opanowania, bogata wizualizacja danych i multimediów. \emph{Wady:}
+  większe zużycie pamięci/CPU, trudniejsza powtarzalna automatyzacja niż
+  w CLI.
+\item
+  \textbf{NUI (naturalny interfejs -- dotyk, gesty, głos, AR/VR):}
+  \emph{Zalety:} naturalna obsługa urządzeń mobilnych, brak konieczności
+  myszy/klawiatury (smartfony, samochody, dostępność). \emph{Wady:}
+  niższa precyzja niż mysz/klawiatura przy zaawansowanej edycji,
+  wrażliwość na hałas/oświetlenie (głos/gesty), problemy z prywatnością.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{70. Podstawowe elementy składowe mikrokontrolera oraz jego
+cechy}\label{podstawowe-elementy-skux142adowe-mikrokontrolera-oraz-jego-cechy}
+
+\textbf{Mikrokontroler (MCU)} to kompletny system mikrokomputerowy
+zintegrowany na jednym układzie scalonym (tzw. \emph{single-chip
+computer}).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Elementy składowe:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    rdzeń procesora (\textbf{CPU}) wykonujący rozkazy,
+  \item
+    nieulotna pamięć programu (\textbf{Flash}) oraz pamięć danych
+    (\textbf{SRAM}, opcjonalnie \textbf{EEPROM}),
+  \item
+    system taktowania (oscylator RC/kwarcowy, pętla \textbf{PLL}),
+  \item
+    układy peryferyjne: porty \textbf{GPIO}, układy czasowo-licznikowe
+    (\textbf{Timery/PWM}), interfejsy komunikacyjne (\textbf{UART, SPI,
+    I2C, CAN, USB, Ethernet}), przetworniki analogowo-cyfrowe
+    (\textbf{ADC}) i cyfrowo-analogowe (\textbf{DAC}), komparatory,
+  \item
+    kontroler przerwań (np. \textbf{NVIC}), kontroler \textbf{DMA}
+    (bezpośredni dostęp do pamięci bez obciążania CPU),
+  \item
+    układy nadzorcze i zasilania: \textbf{Watchdog (WDT)}, układ
+    resetu/Brown-Out Detector (\textbf{BOR}), regulatory napięcia,
+    interfejs debugowania (\textbf{SWD/JTAG}).
+  \end{itemize}
+\item
+  \textbf{Główne cechy:} wysoka integracja (małe wymiary i niski koszt
+  całego urządzenia), niskie zużycie energii (tryby uśpienia
+  \emph{sleep/stop/standby}), determinizm czasowy (obsługa zdarzeń w
+  czasie rzeczywistym), stosunkowo niewielkie zasoby pamięci i mocy
+  obliczeniowej względem mikroprocesorów aplikacyjnych (MPU).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{71. Tryby pracy układów czasowo-licznikowych (timerów) w
+mikrokontrolerach}\label{tryby-pracy-ukux142aduxf3w-czasowo-licznikowych-timeruxf3w-w-mikrokontrolerach}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Podstawowe zliczanie / podstawa czasu:} generowanie okresowych
+  przerwań po przepełnieniu licznika.
+\item
+  \textbf{Zliczanie zdarzeń zewnętrznych:} inkrementacja licznika na
+  zboczach sygnału z pinu GPIO.
+\item
+  \textbf{Input Capture (przechwytywanie wejścia):} zapis bieżącej
+  wartości licznika do rejestru CCR przy pojawieniu się zbocza na
+  wejściu (pomiar okresu, częstotliwości, szerokości impulsu).
+\item
+  \textbf{Output Compare (porównywanie wyjściowe):} przełączenie
+  pinu/przerwanie, gdy wartość licznika zrówna się z rejestrem
+  porównania.
+\item
+  \textbf{Tryb enkodera kwadraturowego:} sprzętowe dekodowanie kierunku
+  i liczby kroków z kanałów A/B enkodera.
+\item
+  \textbf{One-Pulse Mode:} wygenerowanie pojedynczego impulsu o zadanej
+  szerokości i opóźnieniu.
+\item
+  \textbf{PWM (Pulse Width Modulation) -- omówienie przykładu:} timer
+  zlicza impulsy zegara podzielonego przez \textbf{preskaler
+  (\texttt{PSC})} od \(0\) do wartości w rejestrze okresu
+  \textbf{\texttt{ARR}} (auto-reload). Wartość w rejestrze
+  \textbf{\texttt{CCR}} określa punkt przełączenia stanu na wyjściu:
+  \[f_{\text{PWM}}=\frac{f_{\text{CLK}}}{(\text{PSC}+1)(\text{ARR}+1)},\qquad D\text{ (wypełnienie)}=\frac{\text{CCR}}{\text{ARR}+1}\]
+  Umożliwia to regulację jasności LED, sterowanie prędkością silników
+  DC/BLDC czy położeniem serwomechanizmów bez obciążania CPU.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{72. Znaczenie metod minimalizacji funkcji
+boolowskich}\label{znaczenie-metod-minimalizacji-funkcji-boolowskich}
+
+Metody minimalizacji (algebraiczne, \textbf{tablice Karnaugha} dla małej
+liczby zmiennych, algorytmiczne \textbf{Quine'a--McCluskeya} i
+\textbf{Espresso} dla wielu zmiennych) przekształcają funkcję logiczną
+do postaci równoważnej o minimalnej liczbie termów (implikantów) i
+literałów (np. minimalna postać kanoniczna SOP/POS).
+
+\textbf{Znaczenie inżynierskie:} * mniejsza liczba bramek logicznych i
+wejść \(\implies\) mniejsza powierzchnia układu scalonego (ASIC/FPGA) i
+niższy koszt, * skrócenie ścieżek krytycznych (mniejsza liczba stopni
+bramek) \(\implies\) mniejsze opóźnienia propagacji i wyższa maksymalna
+częstotliwość zegara, * mniejsza liczba przełączanych pojemności
+\(\implies\) niższy dynamiczny i statyczny pobór mocy, * wyższa
+niezawodność i łatwiejsza weryfikacja/testowalność, * \emph{(uwaga: w
+układach asynchronicznych celowo dodaje się czasem nadmiarowe implikanty
+konsensusu, aby wyeliminować zjawisko hazardu)}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{73. Różnice w działaniu zatrzasków (latch) i przerzutników
+synchronicznych
+(flip-flop)}\label{ruxf3ux17cnice-w-dziaux142aniu-zatrzaskuxf3w-latch-i-przerzutnikuxf3w-synchronicznych-flip-flop}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Cecha
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Zatrzask (\emph{Latch})
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Przerzutnik synchroniczny (\emph{Flip-Flop})
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Sposób wyzwalania} & Wrażliwy na \textbf{poziom} sygnału
+zezwalającego/zegarowego (\texttt{EN}/\texttt{CLK} = 1 lub 0 --
+\emph{level-triggered}) & Wrażliwy na \textbf{zbocze} sygnału zegarowego
+(narastające lub opadające -- \emph{edge-triggered}) \\
+\textbf{Zachowanie podczas aktywnego zegara} & Przezroczysty
+(\emph{transparent}) -- każda zmiana wejścia natychmiast przenosi się na
+wyjście & Zamknięty przez cały okres poza krótkim oknem (\emph{setup} /
+\emph{hold}) wokół zbocza \\
+\textbf{Budowa i zasoby} & Prostsza (np. 1 stopień -- mniejsza
+powierzchnia w ASIC) & Bardziej złożona (np. struktura
+\emph{Master--Slave} z dwóch zatrzasków) \\
+\textbf{Zastosowanie i analiza czasowa} & W układach ASIC
+\emph{high-speed} (pożyczanie czasu), częściej jednak traktowany jako
+błąd w syntezie FPGA (niezamierzony \emph{latch} z niepełnego
+\texttt{if}/\texttt{case}) & Podstawowy element rejestrowy w
+projektowaniu synchronicznym (przewidywalna statyczna analiza czasowa
+STA, brak pętli wyścigów) \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{74. Automat sekwencyjny synchroniczny: pojęcie oraz
+porównanie automatów Moore'a i
+Mealy'ego}\label{automat-sekwencyjny-synchroniczny-pojux119cie-oraz-poruxf3wnanie-automatuxf3w-moorea-i-mealyego}
+
+\textbf{Automat skończony synchroniczny (FSM -- Finite State Machine)}
+to model układu cyfrowego posiadający skończoną liczbę stanów
+wewnętrznych przechowywanych w rejestrze przerzutników synchronicznych.
+Przejście do kolejnego stanu następuje wyłącznie na aktywnym zboczu
+zegara na podstawie bieżącego stanu i sygnałów wejściowych.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Cecha
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Automat Moore'a
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Automat Mealy'ego
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Zależność wyjść} & \textbf{Wyłącznie od bieżącego stanu}
+(\(Y=g(S)\)) & \textbf{Od bieżącego stanu i bieżących wejść}
+(\(Y=g(S,X)\)) \\
+\textbf{Szybkość reakcji} & Reaguje na zmianę wejścia dopiero po
+następnym zboczu zegara (opóźnienie o 1 cykl) & Reaguje natychmiast po
+zmianie wejścia (w tym samym cyklu zegarowym) \\
+\textbf{Liczba stanów} & Zwykle większa & Zwykle mniejsza (bardziej
+zwarty opis) \\
+\textbf{Odporność na zakłócenia} & Bezpieczniejszy -- zmiany wejść nie
+przenikają bezpośrednio jako zakłócenia (\emph{glitche}) na wyjście &
+Podatny na przenikanie zakłóceń asynchronicznych z wejść na wyjście
+kombinacyjne \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{75. Zjawisko hazardu w układach cyfrowych: istota i
+zagrożenia}\label{zjawisko-hazardu-w-ukux142adach-cyfrowych-istota-i-zagroux17cenia}
+
+\textbf{Hazard} to powstawanie krótkotrwałych, niepożądanych impulsów
+(szpilek / \emph{glitchy}) na wyjściu układu kombinacyjnego w momencie
+przełączania sygnałów wejściowych. Wynika z \textbf{nierównych opóźnień
+propagacji} w różnych gałęziach układu (sygnał dociera różnymi ścieżkami
+w niejednakowym czasie).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rodzaje hazardu:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{statyczny (0 lub 1)} -- wyjście powinno pozostać stałe (\(0\)
+    lub \(1\)), a chwilowo zmienia stan (\(0\to 1\to 0\) lub
+    \(1\to 0\to 1\)),
+  \item
+    \emph{dynamiczny} -- wyjście powinno zmienić stan jednokrotnie, a
+    oscyluje wielokrotnie (np. \(0\to 1\to 0\to 1\)).
+  \end{itemize}
+\item
+  \textbf{Zagrożenia:} błędne ustawienie lub wyzerowanie przerzutników
+  (szczególnie w układach asynchronicznych lub gdy wyjście kombinacyjne
+  podawane jest na wejście zegarowe/asynchronicznego resetu),
+  nieprawidłowe zliczanie w licznikach, zwiększony dynamiczny pobór mocy
+  (niepotrzebne przeładowywanie pojemności) i emisja EMI.
+\item
+  \textbf{Metody eliminacji:} w układach synchronicznych --
+  rejestrowanie wyjść (hazard zanika przed nadejściem kolejnego zbocza
+  zegara); w układach kombinacyjnych/asynchronicznych -- dodawanie
+  nadmiarowych implikantów logicznych (łączenie sąsiednich jedynek w
+  tablicy Karnaugha).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{76. Język opisu sprzętu HDL i jego rola w projektowaniu i
+weryfikacji}\label{jux119zyk-opisu-sprzux119tu-hdl-i-jego-rola-w-projektowaniu-i-weryfikacji}
+
+\textbf{HDL (Hardware Description Language, np. VHDL, Verilog,
+SystemVerilog)} służy do formalnego modelowania struktury i zachowania
+układów cyfrowych. W przeciwieństwie do języków programowania (C/Python)
+opisuje \textbf{rzeczywiste, współbieżnie działające połączenia i bloki
+sprzętowe}, a nie sekwencję instrukcji procesora.
+
+\textbf{Rola na kolejnych etapach przepływu projektowego (\emph{design
+flow}):} 1. \textbf{Specyfikacja i modelowanie behawioralne:}
+wysokopoziomowa symulacja algorytmu (często niesyntezowalna). 2.
+\textbf{Opis na poziomie RTL (\emph{Register Transfer Level}):} kod
+syntezowalny opisujący przepływ danych między rejestrami. 3.
+\textbf{Weryfikacja funkcjonalna (symulacja):} pisanie środowisk
+testowych (\emph{testbench} -- niepodlegających syntezie), asercji i
+generacja bodźców w celu wykrycia błędów przed fizyczną realizacją. 4.
+\textbf{Synteza logiczna:} kompilator HDL tłumaczy kod RTL na sieć
+połączeń (\emph{netlist}) bramek logicznych lub bloków FPGA (LUT, FF).
+5. \textbf{Implementacja fizyczna (\emph{Place \& Route}):}
+rozmieszczenie i trasowanie połączeń oraz statyczna analiza czasowa
+(\textbf{STA}) i symulacja post-route uwzględniająca realne opóźnienia.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{77. Bloki IP (Intellectual Property) w projektowaniu
+systemów
+SoC}\label{bloki-ip-intellectual-property-w-projektowaniu-systemuxf3w-soc}
+
+\textbf{Blok IP (\emph{IP core})} to gotowy, zweryfikowany i
+wielokrotnie używalny moduł projektowy (stanowiący własność
+intelektualną dostawcy), realizujący złożoną funkcję w układzie scalonym
+lub FPGA (np. rdzenie procesorów ARM/RISC-V, kontrolery pamięci DDR,
+interfejsy USB/PCIe/Ethernet, przetworniki ADC, pętle PLL).
+
+\textbf{Klasyfikacja bloków IP:} * \textbf{Soft IP:} dostarczany jako
+syntezowalny kod źródłowy RTL (VHDL/Verilog). Największa elastyczność
+(niezależny od procesu technologicznego), ale trudniejsza gwarancja
+osiągów czasowych i mniejsza ochrona własności. * \textbf{Firm IP:}
+zoptymalizowana \emph{netlista} bramek dla konkretnej
+architektury/biblioteki (często z ograniczeniami rozmieszczenia).
+Kompromis między elastycznością a przewidywalnością. * \textbf{Hard IP:}
+gotowy, zoptymalizowany fizyczny \emph{layout} (maski GDSII) dla
+konkretnej fabryki i węzła technologicznego (np. \(5\text{ nm}\)).
+Dotyczy układów analogowych/RF, szybkich PHY i bloków krytycznych
+wydajnościowo.
+
+\textbf{Znaczenie w SoC:} pozwala budować miliardowo-tranzystorowe
+systemy w rozsądnym czasie (krótszy \emph{Time-to-Market}), znacząco
+obniża ryzyko projektowe oraz koszty weryfikacji.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{78. Porównanie architektur Harvarda i von Neumanna oraz ich
+współczesna
+realizacja}\label{poruxf3wnanie-architektur-harvarda-i-von-neumanna-oraz-ich-wspuxf3ux142czesna-realizacja}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Cecha
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Architektura von Neumanna
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Architektura Harvarda
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Organizacja pamięci} & Jedna wspólna pamięć i jedna szyna dla
+instrukcji oraz danych & Oddzielne fizyczne pamięci i niezależne szyny
+dla instrukcji i danych \\
+\textbf{Przepustowość} & \textbf{Wąskie gardło von Neumanna} -- brak
+jednoczesnego pobrania rozkazu i dostępu do danych & Jednoczesny odczyt
+rozkazu i odczyt/zapis danych w jednym cyklu zegara \\
+\textbf{Elastyczność i koszt} & Łatwe zarządzanie wolną pamięcią (kod
+może być traktowany jak dane -- np. ładowanie programów), prostsze
+okablowanie & Wyższy koszt układów zewnętrznych, trudniejsze dynamiczne
+współdzielenie przestrzeni \\
+\end{longtable}
+}
+
+\textbf{Współczesna realizacja w CPU i SoC -- zmodyfikowana architektura
+Harvarda (\emph{Modified Harvard}):} * Na zewnątrz (główna pamięć DRAM)
+i w \textbf{modelu programowym (ISA)} prezentuje zwykle
+\textbf{jednolitą przestrzeń adresową} jak von Neumann (łatwość
+ładowania programów i pracy systemów operacyjnych). * Wewnątrz rdzenia
+procesora (blisko ALU) posiada \textbf{oddzielne pamięci podręczne
+pierwszego poziomu: I-cache (instrukcje) i D-cache (dane)} z
+niezależnymi szynami jak w architekturze Harvarda, co eliminuje wąskie
+gardło podczas pracy potokowej. \emph{(W małych mikrokontrolerach np.
+AVR zachowana jest klasyczna rozdzielność Flash -- program, SRAM --
+dane).}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{79. Model programowy (ISA): porównanie architektur CISC i
+RISC}\label{model-programowy-isa-poruxf3wnanie-architektur-cisc-i-risc}
+
+\textbf{ISA (\emph{Instruction Set Architecture})} to kontrakt między
+sprzętem a oprogramowaniem definiujący zestaw rozkazów, rejestry, tryby
+adresowania i typy danych widoczne dla programisty/kompilatora.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Cecha
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+CISC (np. x86 / x86-64)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+RISC (np. ARM, RISC-V, MIPS)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Złożoność i długość rozkazów} & Rozbudowane rozkazy (często
+wykonujące złożone operacje wielocyklowe) o \textbf{zmiennej długości} &
+Proste, jednorodne rozkazy o \textbf{stałej długości} (np. 32 bity; ew.
+rozszerzenia 16-bit jak Thumb/C) \\
+\textbf{Dostęp do pamięci} & Operacje arytmetyczne mogą operować
+bezpośrednio na pamięci (\emph{register--memory}) & Model
+\textbf{\emph{load--store}} (tylko dedykowane rozkazy
+\texttt{LDR}/\texttt{STR} dotykają pamięci, ALU działa wyłącznie na
+rejestrach) \\
+\textbf{Rejestry i dekoder} & Mniej rejestrów ogólnych (historycznie),
+skomplikowany dekoder/mikrokod & Duża liczba rejestrów ogólnego
+przeznaczenia, prosty dekoder sprzętowy \\
+\textbf{Potokowanie i kod} & Większa gęstość kodu (historycznie
+oszczędzało drogi RAM), trudniejsze potokowanie & Bardzo łatwe i wydajne
+potokowanie (\emph{pipelining}), niższy pobór mocy i mniejsza
+powierzchnia rdzenia \\
+\end{longtable}
+}
+
+\emph{Współczesna konwergencja:} procesory x86 sprzętowo rozbijają
+złożone rozkazy CISC na proste, stałej długości \textbf{mikrooperacje
+(\(\mu\)ops)} przypominające RISC, a architektury RISC (ARM/RISC-V)
+rozbudowują rozkazy o wektorowe rozszerzenia (NEON, SVE, RVV).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{80. Systemy Internetu Rzeczy (IoT): architektura, wyzwania,
+technologie}\label{systemy-internetu-rzeczy-iot-architektura-wyzwania-technologie}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Architektura warstwowa i elementy składowe:}
+
+  \begin{enumerate}
+  \def\labelenumi{\arabic{enumi}.}
+  \tightlist
+  \item
+    \textbf{Warstwa percepcji (brzegowa):} węzły końcowe wyposażone w
+    czujniki, aktuatory, mikrokontrolery \emph{ultra-low-power} i źródło
+    zasilania (bateria/harvester).
+  \item
+    \textbf{Warstwa komunikacyjna / sieciowa:} bramki (\emph{gateways})
+    i protokoły transmisji (krótki zasięg: \textbf{BLE, Zigbee, Thread,
+    Wi-Fi}; daleki zasięg/LPWAN: \textbf{LoRaWAN, NB-IoT, LTE-M};
+    warstwa aplikacji: lekkie protokoły \textbf{MQTT, CoAP}).
+  \item
+    \textbf{Warstwa przetwarzania (Edge / Cloud):} serwery chmurowe,
+    bazy szeregów czasowych, potoki przetwarzania, analiza danych i
+    modele ML (\emph{Edge AI}).
+  \item
+    \textbf{Warstwa aplikacji:} dashboardy webowe/mobilne, alerty,
+    automatyzacja i sterowanie.
+  \end{enumerate}
+\item
+  \textbf{Wyzwania projektowe i użytkowe:} ultra-niskie zużycie energii
+  (lata pracy na baterii), \textbf{cyberbezpieczeństwo i prywatność}
+  (szyfrowanie TLS/AES, bezpieczny rozruch \emph{Secure Boot},
+  aktualizacje \textbf{OTA}), ogromna skalowalność (miliardy urządzeń),
+  niezawodność łącza radiowego i interoperacyjność standardów.
+\item
+  \textbf{Technologie umożliwiające rozwój:} tanie czujniki
+  \textbf{MEMS}, zintegrowane układy SoC (MCU + radio w jednym chipie),
+  sieci 5G/LPWAN, miniaturowe systemy operacyjne (Zephyr, FreeRTOS) oraz
+  chmura obliczeniowa i \emph{edge computing}.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{81. Organizacja oprogramowania wbudowanego: nieskończona
+pętla + przerwania
+(Foreground--Background)}\label{organizacja-oprogramowania-wbudowanego-nieskoux144czona-pux119tla-przerwania-foregroundbackground}
+
+Popularny w prostych urządzeniach IoT model zwany \textbf{superloop}: *
+\textbf{Zadania drugoplanowe (\emph{background}):} nieskończona pętla
+\texttt{while(1)} w funkcji \texttt{main()} realizuje kolejno
+przetwarzanie danych, maszyny stanów, obsługę logiki komunikacji oraz
+usypia procesor (\texttt{WFI}), gdy nie ma pracy. * \textbf{Zadania
+pierwszoplanowe (\emph{foreground}):} procedury obsługi przerwań
+(\textbf{ISR}), które natychmiast wywłaszczają pętlę główną na sygnał
+sprzętowy (timer, odebrany bajt UART, przycisk/czujnik). ISR powinna być
+\textbf{maksymalnie krótka} -- odczytuje rejestr, ustawia flagę
+\texttt{volatile} lub zapisuje dane do bufora kołowego i natychmiast
+wraca, zlecając ciężką obróbkę pętli głównej.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Zalety:} prostota i pełna przejrzystość, zerowy narzut pamięci
+  RAM (jeden wspólny stos) i czasu CPU (brak
+  harmonogramowania/przełączania kontekstu), deterministyczna i szybka
+  reakcja przerwań.
+\item
+  \textbf{Wady:} brak wywłaszczania między zadaniami tła
+  (długa/blokująca operacja w jednym bloku opóźnia wszystkie pozostałe),
+  trudna skalowalność i utrzymanie kodu przy integracji rozbudowanych
+  stosów sieciowych (BLE/Wi-Fi/TLS/GUI).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{82. System operacyjny czasu rzeczywistego (RTOS):
+wielozadaniowość, zalety, wady,
+ograniczenia}\label{system-operacyjny-czasu-rzeczywistego-rtos-wielozadaniowoux15bux107-zalety-wady-ograniczenia}
+
+\textbf{RTOS (np. FreeRTOS, Zephyr, ThreadX)} gwarantuje
+deterministyczne spełnienie ograniczeń czasowych (\emph{hard real-time}
+-- przekroczenie terminu to awaria systemu; \emph{soft real-time} --
+pogorszenie jakości).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Realizacja wielu zadań:} każde zadanie (\emph{task/thread}) ma
+  własny stos i priorytet. \textbf{Planista (\emph{scheduler}) z
+  wywłaszczaniem} (\emph{preemptive priority-based}) uruchamia zawsze
+  zadanie gotowe o najwyższym priorytecie (przełączanie kontekstu przez
+  przerwanie systemowe np. \texttt{SysTick} lub zwolnienie zasobu). Do
+  bezpiecznej komunikacji i synchronizacji między zadaniami (IPC) służą
+  \textbf{kolejki, semafory, muteksy} (często z dziedziczeniem
+  priorytetu) i grupy zdarzeń.
+\item
+  \textbf{Zalety:} wysoka modularność kodu (łatwa praca zespołowa),
+  natychmiastowa responsywność na zdarzenia krytyczne niezależnie od
+  obciążenia zadań tła, wygodna integracja gotowych stosów sieciowych i
+  bibliotek.
+\item
+  \textbf{Wady i ograniczenia:} większe zużycie pamięci RAM (oddzielny
+  stos dla każdego wątku + struktury jądra) oraz narzut czasowy na
+  przełączanie kontekstu (\emph{context switch}), ryzyko błędów
+  współbieżności: \textbf{zakleszczenia (\emph{deadlock})},
+  \textbf{wyścigu danych (\emph{race condition})}, \textbf{inwersji
+  priorytetów} oraz przepełnienia stosu.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{83. Architektura ARM z uwzględnieniem podstawowych układów
+peryferyjnych}\label{architektura-arm-z-uwzglux119dnieniem-podstawowych-ukux142aduxf3w-peryferyjnych}
+
+\textbf{ARM} to dominująca rodzina 32- i 64-bitowych architektur
+\textbf{RISC} projektowana i licencjonowana jako bloki IP. Dzieli się na
+profile: \textbf{Cortex-A} (aplikacyjne z MMU pod Linux/Android),
+\textbf{Cortex-R} (krytyczne systemy czasu rzeczywistego -- automotive,
+dyski) oraz \textbf{Cortex-M} (mikrokontrolery, np. STM32).
+
+\textbf{Na przykładzie rdzenia Cortex-M:} * \textbf{Rdzeń i pamięć:}
+zmodyfikowana architektura Harvarda, potok (np. 3-stopniowy w M3/M4),
+zestaw instrukcji \textbf{Thumb/Thumb-2} (mieszane 16/32 bity dla dużej
+gęstości kodu), 16 rejestrów 32-bitowych (\texttt{R0–R12} ogólne,
+\texttt{R13=SP}, \texttt{R14=LR}, \texttt{R15=PC}), opcjonalna jednostka
+FPU i instrukcje DSP (M4F/M7/M33). * \textbf{Kluczowe peryferia
+zintegrowane z rdzeniem:} \textbf{NVIC} (zagnieżdżony wektorowy
+kontroler przerwań o niskich opóźnieniach z mechanizmem
+\emph{tail-chaining}), \textbf{SysTick} (timer systemowy pod RTOS),
+\textbf{MPU} (jednostka ochrony pamięci). * \textbf{Szyny systemowe:}
+architektura AMBA (szybka \textbf{AHB/AXI} do pamięci i DMA oraz
+wolniejsza \textbf{APB} do rejestrów peryferii). * \textbf{Peryferia
+układów zewnętrznych (SoC/MCU):} kontroler \textbf{DMA}, porty
+\textbf{GPIO}, \textbf{Timery/PWM}, przetworniki \textbf{ADC/DAC},
+kontrolery \textbf{UART, SPI, I2C, CAN, USB, Ethernet}, moduły
+kryptograficzne i kontroler zasilania (tryby \emph{Sleep/Stop/Standby}).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{84. Wybrane języki programowania i środowiska dla systemów
+wbudowanych}\label{wybrane-jux119zyki-programowania-i-ux15brodowiska-dla-systemuxf3w-wbudowanych}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Języki programowania:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{C:} bezdyskusyjny standard branżowy. \emph{Zalety:} bliski
+    sprzętowi, pełna kontrola nad rejestrami/pamięcią, bardzo mały
+    narzut i wysoka przenośność. \emph{Wady:} brak wbudowanej ochrony
+    przed wyciekami pamięci, przepełnieniem buforów i błędami
+    wskaźników.
+  \item
+    \textbf{C++ (współczesny):} \emph{Zalety:} abstrakcje o zerowym
+    koszcie (\emph{zero-cost abstractions}), silniejsze typowanie,
+    szablony, RAII. \emph{Wady:} wymaga świadomego ograniczania cech
+    (wyłączanie wyjątków, RTTI, ostrożność ze stertą).
+  \item
+    \textbf{Rust:} \emph{Zalety:} gwarancja bezpieczeństwa pamięci i
+    współbieżności na etapie kompilacji bez \emph{Garbage Collectora}
+    (model \emph{ownership/borrowing}). \emph{Wady:} mniejszy ekosystem
+    bibliotek dostawców niż C, bardziej stroma krzywa uczenia.
+  \item
+    \textbf{MicroPython / CircuitPython:} \emph{Zalety:} błyskawiczne
+    prototypowanie. \emph{Wady:} duże zużycie RAM/Flash, wolne
+    działanie, brak ścisłego determinizmu czasowego.
+  \item
+    \textbf{Assembler:} używany sporadycznie (kod startowy
+    \emph{startup}, krytyczne pętle DSP, przełączanie kontekstu RTOS).
+  \end{itemize}
+\item
+  \textbf{Środowiska i narzędzia:} kompilatory
+  (\texttt{arm-none-eabi-gcc}, Clang, kompilatory ARM/IAR), IDE
+  (STM32CubeIDE, Keil MDK, IAR Embedded Workbench, \textbf{VS Code +
+  PlatformIO / CMake}), debuggery sprzętowe (\textbf{J-Link, ST-Link},
+  OpenOCD, GDB).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{85. Analiza operatorowa (Laplace'a) dla prostych obwodów
+pierwszego i drugiego
+rzędu}\label{analiza-operatorowa-laplacea-dla-prostych-obwoduxf3w-pierwszego-i-drugiego-rzux119du}
+
+Jednostronna \textbf{transformata Laplace'a} przekształca równania
+różniczkowo-całkowe w dziedzinie czasu \(t\) na łatwiejsze równania
+algebraiczne w dziedzinie zmiennej zespolonej \(s=\sigma+j\omega\):
+
+\[F(s)=\mathcal{L}\{f(t)\}=\int_{0^-}^{\infty}f(t)e^{-st}\,dt\]
+
+\textbf{Modele elementów liniowych w dziedzinie \(s\) (z warunkami
+początkowymi):} * rezystor: \(Z_R(s)=R\), * cewka:
+\(U_L(s)=sL\,I_L(s)-L\,i_L(0^-)\) (szeregowe źródło napięcia
+początkowego), * kondensator:
+\(U_C(s)=\frac{1}{sC}I_C(s)+\frac{u_C(0^-)}{s}\).
+
+\textbf{Przykład obwodu I rzędu (szeregowy RC z pobudzeniem skokowym
+\(U_0\), zerowy warunek \(u_C(0^-)=0\)):}
+\[U_C(s)=\frac{\frac{1}{sC}}{R+\frac{1}{sC}}\cdot\frac{U_0}{s}=\frac{U_0}{s(1+sRC)}=\frac{U_0}{s}-\frac{U_0}{s+\frac{1}{RC}}\]
+Transformata odwrotna daje:
+\[u_C(t)=U_0\left(1-e^{-t/RC}\right)\cdot\mathbf{1}(t)\]
+
+\textbf{Obwód II rzędu (np. szeregowy RLC, zerowe warunki początkowe):}
+\[I(s)=\frac{U(s)}{R+sL+\frac{1}{sC}}=\frac{s\,U(s)}{L\left(s^2+\frac{R}{L}s+\frac{1}{LC}\right)}\]
+Mianownik zawiera wielomian charakterystyczny drugiego stopnia -- jego
+bieguny (rzeczywiste różne, podwójny rzeczywisty lub sprzężone
+zespolone) wyznaczają charakter odpowiedzi czasowej po rozkładzie na
+ułamki proste.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{86. Języki opisu sprzętu VHDL i Verilog --
+porównanie}\label{jux119zyki-opisu-sprzux119tu-vhdl-i-verilog-poruxf3wnanie}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Cecha
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+VHDL
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Verilog (IEEE 1364)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Geneza} & Powstał na zlecenie Departamentu Obrony USA (DoD),
+wzorowany na języku \textbf{Ada} & Powstał w branży komercyjnej (Gateway
+Design), składnia wzorowana na języku \textbf{C} \\
+\textbf{Typowanie} & \textbf{Silnie typowany} (wymaga jawnych konwersji
+typów -- np. \texttt{std\_logic}, \texttt{unsigned}, \texttt{integer}) &
+\textbf{Słabo typowany} (łatwe, niejawne konwersje -- szybsze pisanie,
+ale większe ryzyko ukrytych błędów szerokości bitów) \\
+\textbf{Składnia} & Rozbudowana, rygorystyczna, rozdziela
+\texttt{entity} (interfejs) od \texttt{architecture} (wnętrze) &
+Zwięzła, krótszy kod (\texttt{module}), szybsza krzywa uczenia dla osób
+znających C \\
+\textbf{Weryfikacja i rozwój} & Dobre wsparcie wielokrotnego użycia
+(\emph{generyki}, konfiguracje); weryfikacja wspierana przez OSVVM/UVVM
+& W nowoczesnym wydaniu \textbf{SystemVerilog} stał się dominującym
+standardem weryfikacji (OOP, asercje SVA, losowanie z ograniczeniami,
+UVM) \\
+\textbf{Popularność regionalna/branżowa} & Częstszy w Europie,
+lotnictwie, wojsku i systemach o wysokim rygorze niezawodności &
+Dominuje w USA, Azji oraz w branży ASIC/SoC \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{87. Transformata Fouriera -- definicja, obszary
+zastosowań}\label{transformata-fouriera-definicja-obszary-zastosowaux144}
+
+\textbf{Transformata Fouriera} przekształca sygnał z dziedziny czasu
+\(t\) (lub przestrzeni) do dziedziny częstotliwości \(f\) (lub
+\(\omega=2\pi f\)), rozkładając go na sumę (całkę) składowych
+harmonicznych (widmo amplitudowe \(|X(f)|\) i fazowe \(\arg X(f)\)):
+
+\[X(f)=\int_{-\infty}^{\infty}x(t)e^{-j2\pi ft}\,dt\]
+
+Transformata odwrotna:
+
+\[x(t)=\int_{-\infty}^{\infty}X(f)e^{j2\pi ft}\,df\]
+
+\emph{(W systemach cyfrowych stosuje się dyskretną transformatę Fouriera
+\textbf{DFT}, obliczaną szybkim algorytmem \textbf{FFT} o złożoności
+\(O(N\log N)\)).}
+
+\textbf{Obszary zastosowań:} * analiza widmowa sygnałów i wyznaczanie
+charakterystyk częstotliwościowych obwodów/filtrów, * cyfrowe
+przetwarzanie sygnałów audio i mowy (usuwanie szumów, korekcja barwy,
+rozpoznawanie), * telekomunikacja (modulacje, filtracja kanałów,
+\textbf{OFDM} w Wi-Fi / 4G / 5G), * przetwarzanie obrazów i kompresja
+(filtrowanie 2D, pokrewna DCT w JPEG/MPEG), * optyka (optyka Fouriera,
+dyfrakcja Fraunhofera), spektroskopia (FTIR), medycyna (rekonstrukcja
+obrazów MRI).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{88. Układy I i II rzędu (RC, RL, RLC) i ich
+cechy}\label{ukux142ady-i-i-ii-rzux119du-rc-rl-rlc-i-ich-cechy}
+
+Rząd układu liniowego odpowiada liczbie niezależnych elementów
+magazynujących energię (cewek i kondensatorów), co przekłada się na rząd
+równania różniczkowego opisującego układ.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Układy I rzędu (RC, RL):} zawierają 1 niezależny element
+  reaktywny.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Parametr kluczowy: \textbf{stała czasowa} \(\tau=RC\) (lub
+    \(\tau=L/R\)).
+  \item
+    \emph{Odpowiedź czasowa:} monotoniczna funkcja wykładnicza
+    (ładowanie/rozładowywanie; po czasie \(5\tau\) układ osiąga ok.
+    \(99{,}3\%\) stanu ustalonego).
+  \item
+    \emph{Charakterystyka częstotliwościowa:} nachylenie zbocza
+    \textbf{\(-20\text{ dB/dek}\)} (lub \(-6\text{ dB/okt}\)) poza
+    częstotliwością graniczną \(f_g=\frac{1}{2\pi\tau}\), maksymalne
+    przesunięcie fazy \(\pm 90^\circ\). Brak zjawiska rezonansu.
+  \end{itemize}
+\item
+  \textbf{Układy II rzędu (RLC):} zawierają 2 niezależne elementy
+  magazynujące energię (wymiana energii między polem elektrycznym \(C\)
+  a magnetycznym \(L\)).
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Parametry kluczowe: \textbf{pulsacja rezonansowa (drgań własnych)}
+    \(\omega_0=\frac{1}{\sqrt{LC}}\) oraz \textbf{współczynnik
+    tłumienia} \(\zeta\) (odwrotnie proporcjonalny do dobroci \(Q\); np.
+    dla szeregowego RLC:
+    \(\zeta=\frac{R}{2}\sqrt{\frac{C}{L}}=\frac{1}{2Q}\)).
+  \item
+    \emph{Trzy przypadki odpowiedzi impulsowej/skokowej:}
+
+    \begin{itemize}
+    \tightlist
+    \item
+      \(\zeta>1\) (\textbf{przetłumiony / aperiodyczny}): brak
+      oscylacji, powolne ustalanie,
+    \item
+      \(\zeta=1\) (\textbf{krytycznie tłumiony}): najszybsze dojście do
+      stanu ustalonego bez przeregulowań,
+    \item
+      \(0<\zeta<1\) (\textbf{niedotłumiony / oscylacyjny}): tłumione
+      drgania harmoniczne z przeregulowaniem.
+    \end{itemize}
+  \item
+    \emph{Charakterystyka częstotliwościowa:} nachylenie
+    \textbf{\(-40\text{ dB/dek}\)}, przesunięcie fazy do
+    \(\pm 180^\circ\), występowanie \textbf{rezonansu} (szeregowy:
+    minimum impedancji równe \(R\); równoległy: maksimum impedancji).
+  \end{itemize}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{89. Twierdzenie Nyquista--Shannona i jego zastosowanie w
+próbkowaniu
+sygnałów}\label{twierdzenie-nyquistashannona-i-jego-zastosowanie-w-pruxf3bkowaniu-sygnaux142uxf3w}
+
+\textbf{Treść twierdzenia (Kotielnikowa--Nyquista--Shannona):} sygnał
+ciągły \(x(t)\) o widmie ściśle ograniczonym do pasma \([0,f_{\max}]\)
+można \textbf{bezstratnie i jednoznacznie odtworzyć} z ciągu jego
+równomiernie rozłożonych próbek, jeżeli częstotliwość próbkowania
+\(f_s\) spełnia warunek:
+
+\[f_s>2f_{\max}\]
+
+Połowa częstotliwości próbkowania \(f_N=\frac{f_s}{2}\) nazywa się
+\textbf{częstotliwością Nyquista} (a minimalna wartość \(2f_{\max}\) --
+tempem Nyquista).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Zjawisko aliasingu:} jeśli warunek nie jest spełniony
+  (\(f_s\le 2f_{\max}\)), powielone w procesie próbkowania kopie widma
+  sygnału nakładają się na siebie. Składowe o częstotliwości wyższej niż
+  \(f_N\) pojawiają się po odtworzeniu jako nieusuwalne fałszywe sygnały
+  o niższych częstotliwościach.
+\item
+  \textbf{Praktyczna realizacja:} przed przetwornikiem A/C zawsze
+  umieszcza się analogowy \textbf{filtr antyaliasingowy}
+  (dolnoprzepustowy wycinający częstotliwości powyżej \(f_s/2\)), a po
+  przetworniku C/A -- \textbf{filtr rekonstrukcyjny} (wygładzający). Z
+  uwagi na skończoną stromość filtrów w praktyce stosuje się
+  nadpróbkowanie (np. dla pasma audio \(20\text{ kHz}\) standard CD
+  używa \(f_s=44{,}1\text{ kHz}\), a sprzęt studyjny
+  \(48/96\text{ kHz}\)).
+\item
+  \textbf{Zastosowania:} cyfrowe przetwarzanie sygnałów (DSP), akwizycja
+  danych i oscyloskopy cyfrowe, systemy audio/wideo, radiokomunikacja
+  cyfrowa i radia programowalne (SDR).
+\end{itemize}
+
+\end{document}
