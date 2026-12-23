@@ -11,8 +11,9 @@ Path("pytania.pdf").write_bytes(requests.get(urljoin(URL, href)).content)
 pytania_md = pymupdf4llm.to_markdown("pytania.pdf")
 Path("pytania.md").write_text(pytania_md, encoding="utf-8")
 
-odp = genai.Client().models.generate_content(
-    model="gemini-4-neon",
+client = genai.Client()
+odp = client.models.generate_content(
+    model="gemini-helium",
     contents=f"Odpowiedz dokładnie po polsku w Markdownie na poniższe pytania:\n\n{pytania_md}",
 ).text
 Path("odpowiedzi.md").write_text(odp, encoding="utf-8")
